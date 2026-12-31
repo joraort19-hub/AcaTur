@@ -8,7 +8,7 @@ cfg = (F / 'js/00_config.js').read_text('utf8'); llave = json.loads((F / 'public
 V = re.search(r"version: '([\d.]+)'", cfg)[1]; asis = re.search(r"asistente: '([^']*)'", cfg)[1]
 orig = '/'.join(asis.split('/')[:3]) if asis else ''
 js = ['vendor/maplibre-gl.js', 'vendor/pmtiles.js', 'vendor/basemaps.js'] + sorted('js/' + p.name for p in (S / 'js').glob('*.js'))
-(S / 'index.html').write_text((F / 'index.html').read_text('utf8').replace(' __ASISTENTE__', ' ' + orig if orig else '').replace('__SCRIPTS__', '\n'.join(f'<script defer src="{x}"></script>' for x in js)), 'utf8')
+(S / 'index.html').write_text((F / 'index.html').read_text('utf8').replace(' __ASISTENTE__', ' ' + orig if orig else '').replace('__GOOGLE__', 'https://www.google.com' if re.search(r"google: '[^']+'", cfg) else "'none'").replace('__SCRIPTS__', '\n'.join(f'<script defer src="{x}"></script>' for x in js)), 'utf8')
 shutil.copy(F / 'manifest.webmanifest', S / 'manifest.webmanifest'); (S / '.nojekyll').write_text('')
 subprocess.run(['node', str(F / 'herramientas/firmar.mjs'), 'datos', str(S / 'datos')], check=True)
 A = {}

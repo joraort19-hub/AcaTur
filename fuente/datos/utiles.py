@@ -72,3 +72,6 @@ CONSEJOS = dict(
              'Usa taxi di stazione o tramite app e concorda il prezzo prima di salire. Di notte resta dove c’è gente, porta pochi contanti e lascia il passaporto in cassaforte.',
              '请乘坐正规站点或应用叫车，上车前谈好价格。夜间待在人多的地方，少带现金，护照放在保险箱。'),
 )
+
+# Avisos locales con fecha de término: salen en la pantalla «Ahora».
+AVISOS = [dict(hasta='2027-01-31', lugares=['caleta', 'icacos'], url='https://www.gob.mx/cofepris', n=P('Agua de mar: evita nadar en Caleta e Icacos', 'Sea water: avoid swimming at Caleta and Icacos', 'Eau de mer : évitez de nager à Caleta et Icacos', 'Acqua di mare: evita di nuotare a Caleta e Icacos', '海水提醒：请勿在卡莱塔和伊卡科斯游泳'))]

@@ -23,7 +23,11 @@
     super: 'super supermercado supermercados supermarket groceries supermarche supermercato spesa 超市', transporte: 'taxi taxis autobus autobuses camion acabus transporte aeropuerto bus buses airport transport aeroport autobus aeroporto trasporto 出租车 公交 机场 交通 巴士',
     gasolina: 'gasolina gasolinera gasolineras gas petrol fuel essence benzina benzinaio 加油', cultura: 'museo museos historia cultura iglesia museum museums history culture church musee histoire eglise storia chiesa 博物馆 历史 文化 教堂', mirador: 'mirador miradores vista vistas viewpoint view views belvedere vue panorama belvedere 观景 风景', naturaleza: 'naturaleza parque jardin laguna nature park garden lagoon parc lagune natura parco giardino 自然 公园 花园 潟湖',
   };
-  const ALIAS = { quebrada: 'clavados clavadistas clavado divers diving plongeurs tuffatori tuffatore quebrada 跳水 悬崖', fuerte: 'fuerte fort forte san diego 要塞 城堡', zocalo: 'zocalo centro downtown 老城 市中心', roqueta: 'roqueta isla island ile isola 岛', aeropuerto: 'aeropuerto airport aeroport aeroporto 机场', terminal: 'terminal maritima muelle 码头', 'capilla-paz': 'capilla chapel cross chapelle cappella 十字架', botanico: 'botanico botanical botanique', catedral: 'catedral cathedral cathedrale cattedrale 大教堂', 'casa-vientos': 'diego rivera mural murale 里维拉 壁画', 'pie-cuesta': 'pie cuesta', caleta: 'caleta', condesa: 'condesa', 'puerto-marques': 'marques marquez', papagayo: 'papagayo', diana: 'diana', 'palma-sola': 'petrograbados petroglyphs petroglyphes petroglifi 岩刻' };
+  const S = { // tipos de comida
+    mariscos: 'marisco mariscos pescado ceviche camarones ostiones seafood fish shrimp poisson crevettes pesce gamberi 海鲜 鱼 虾', tacos: 'taco tacos taqueria birria pastor 塔可 玉米饼', pozole: 'pozole pozoleria 玉米浓汤', cafe: 'cafe cafeteria helado helados nieve postre postres coffee dessert ice cream glace gelato caffe dolci 咖啡 甜点 冰淇淋', rapida: 'pizza pizzas hamburguesa hamburguesas burger burgers alitas pizzeria 披萨 汉堡', mundo: 'sushi italiana china japonesa pasta chinese japanese italian chinois cinese 寿司 中餐', antojitos: 'antojitos quesadillas tamales picadas 小吃',
+  };
+  C.comer += ' ' + Object.values(S).join(' ');
+  const ALIAS = { marinabus: 'marinabus catamaran ferry traghetto 渡轮', 'corredor-puerto': 'malecon waterfront promenade lungomare 海滨步道', 'museo-mascara': 'mascara mascaras mask masks masque maschera 面具', 'museo-naval': 'naval navale 海军', quebrada: 'clavados clavadistas clavado divers diving plongeurs tuffatori tuffatore quebrada 跳水 悬崖', fuerte: 'fuerte fort forte san diego 要塞 城堡', zocalo: 'zocalo centro downtown 老城 市中心', roqueta: 'roqueta isla island ile isola 岛', aeropuerto: 'aeropuerto airport aeroport aeroporto 机场', terminal: 'terminal maritima muelle 码头', 'capilla-paz': 'capilla chapel cross chapelle cappella 十字架', botanico: 'botanico botanical botanique', catedral: 'catedral cathedral cathedrale cattedrale 大教堂', 'casa-vientos': 'diego rivera mural murale 里维拉 壁画', 'pie-cuesta': 'pie cuesta', caleta: 'caleta', condesa: 'condesa', 'puerto-marques': 'marques marquez', papagayo: 'papagayo', diana: 'diana', 'palma-sola': 'petrograbados petroglyphs petroglyphes petroglifi 岩刻' };
   const SABIDAS = new Set(Object.values(V).concat(Object.values(C)).join(' ').split(' ')); // no se confunden con nombres parecidos
   const VACIAS = new Set('de la el los las del en a al y o un una que the of in to is are le les du des et un une di il lo gli i e da per mi me my mon'.split(' '));
   const IDIOMA = {
@@ -32,6 +36,7 @@
     fr: 'quel quelle ou comment combien est il y a je veux pres pour bonjour merci les le des une du sont heure voir puis cherche proximite',
     it: 'che dove come quale quanto e c vorrei vicino per ciao grazie il gli una sono ora di vedo posso cerco della',
   };
+  const COMUNES = new Set(Object.values(IDIOMA).join(' ').split(' '));
   const palabras = s => s.split(' ').filter(Boolean), chino = s => /\p{Script=Han}/u.test(s);
   const lev1 = (a, b) => { // distancia de edición de 1 como máximo
     if (a === b) return true; if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
@@ -46,14 +51,15 @@
   };
   G.lugar = (texto, L) => { // lugar mencionado, o null
     const s = U.normal(texto), W = palabras(s).filter(w => !VACIAS.has(w)); let mejor = null, max = 0;
+    const propias = W.filter(w => !COMUNES.has(w) && !SABIDAS.has(w) && !GENERICA.has(w)); // palabras que de verdad pueden ser un nombre
     for (const l of L) {
-      let p = 0; const N = typeof l.n === 'string' ? [l.n] : Object.values(l.n);
+      let p = 0; if (l.osm && !propias.length) continue; const N = U.nombres(l); // «Hola» o «taxi» no son un negocio
       for (const n of N) {
-        const m = U.normal(n).replace(/[()"]/g, ''); if (chino(m)) { const c = m.replace(/ .*/, ''); if (c.length > 1 && s.includes(c)) p = Math.max(p, 9); continue; }
+        const m = n; if (chino(m)) { const c = m.replace(/ .*/, ''); if (c.length > 1 && s.includes(c)) p = Math.max(p, 9); continue; }
         if (m.length > 4 && (' ' + s + ' ').includes(' ' + m + ' ')) { p = Math.max(p, 8 + m.length / 50); continue; }
         if (W.length > 1 && W.filter(w => !GENERICA.has(w)).length && m.includes(W.join(' '))) { p = Math.max(p, 6); continue; }
         const T = palabras(m).filter(w => w.length > 3 && !VACIAS.has(w)), g = T.filter(x => !GENERICA.has(x));
-        const k = g.filter(x => W.some(w => w === x || (!SABIDAS.has(w) && lev1(w, x)))).length; if (g.length && k) p = Math.max(p, 4 * k / g.length + k * .5 - (l.osm ? 1.6 : 0));
+        const k = g.filter(x => (l.osm ? propias : W).some(w => w === x || (!SABIDAS.has(w) && lev1(w, x)))).length; if (l.osm && k * 2 < propias.length) continue; if (g.length && k) p = Math.max(p, 4 * k / g.length + k * .5 - (l.osm ? 1.6 : 0));
       }
       if (ALIAS[l.id] && puntos(s, W, ALIAS[l.id])) p = Math.max(p, 5);
       if (p > max) { max = p; mejor = l; }
@@ -74,27 +80,29 @@
   G.responder = (texto, ctx) => {
     const id = G.idioma(texto, ctx.idioma), D = ctx.datos, L = D.lugares, s = U.normal(texto), W = palabras(s), T = (k, v) => t(k, v, id);
     const cerca = U.enAcapulco(ctx.pos), o = cerca ? ctx.pos : U.ZOCALO, R = (intencion, texto, tarjetas = [], acciones = []) => ({ texto, tarjetas, acciones, idioma: id, intencion });
+    const av = (D.avisos || []).filter(a => a.hasta >= U.fechaLocal(ctx.ahora)), aviso = av.length ? ' ' + av.map(a => a.n[id]).join(' ') : '';
     const p = {}; for (const k in V) p[k] = puntos(s, W, V[k]); const c = {}; for (const k in C) c[k] = puntos(s, W, C[k]);
     const cats = Object.entries(c).filter(x => x[1]).sort((a, b) => b[1] - a[1]).map(x => x[0]);
     const masCerca = (f, n = 4) => U.cerca(L, o, n, f).map(x => x.l.id);
-    if (p.emergencia && !/frase|phrase|frasi/.test(s)) { const x = D.telefonos.find(x => x.id === 'capta'); return R('emergencia', T('r_emergencia', { t: x.tel.replace(/(\d{3})(\d{3})(\d+)/, '$1 $2 $3') }), masCerca(l => l.cat === 'salud', 2), [{ sos: 1 }]); }
+    if (p.emergencia && !/frase|phrase|frasi/.test(s)) { const x = D.telefonos.find(x => x.id === 'capta'); return R('emergencia', T('r_emergencia', { t: x.tel.replace(/(\d{3})(\d{3})(\d+)/, '$1 $2 $3') }), masCerca(l => l.hosp || (l.cat === 'salud' && !l.v), 2), [{ sos: 1 }]); }
     const m = G.cambio(texto, ctx.vivo?.cambio?.v); if (m) { const f = n => n.toLocaleString(AT.LOCAL[id], { maximumFractionDigits: 2 }); return R('cambio', T('r_cambio', { a: f(m.v), m: m.de, b: f(m.r), n: m.a }) + ' ' + T('cambio_nota', { d: ctx.vivo.cambio.dia }), [], [{ ir: 'util/cambio' }]); }
     if (/\d/.test(s) && Object.keys(MON).some(k => puntos(s, W, MON[k]))) return R('cambio', T('cambio_no'));
-    if (p.calma && (c.playa || p.mar || p.calma > 1 || !cats.length)) return R('calma', T('r_calma') , masCerca(l => l.mar === 'calmo'), [{ consejo: 'mar' }]);
+    if (p.calma && (c.playa || p.mar || p.calma > 1 || !cats.length)) return R('calma', T('r_calma') + aviso, masCerca(l => l.mar === 'calmo' && !l.agua), [{ consejo: 'mar' }]);
     if (p.atardecer) return R('atardecer', T('r_atardecer', { h: U.hora(U.solDelDia(U.fechaLocal(ctx.ahora)).pone) }), ['sinfonia', 'angosta', 'pie-cuesta', 'capilla-paz']);
     const l = G.lugar(texto, L);
     if (l && !(l.id === 'terminal' && p.crucero && !p.llegar) && !(l.osm && cats.length && !p.llegar && puntos(s, W, C[cats[0]]) >= W.filter(w => !VACIAS.has(w)).length)) {
       const n = U.nombre(l, id), d = U.dist(o, l), v = d < 2500 ? T('a_pie', { n: U.aPie(d) }) : T('en_taxi', { n: U.enTaxi(d) });
       const donde = T('r_llegar', { l: n, m: U.metros(d, id), o: T(cerca ? 'r_ti' : 'r_zoc'), t: v }).replace('de du', 'du').replace('da dallo', 'dallo').replace('de el ', 'del ');
       const h = l.h ? ' ' + l.h[id] : '';
-      return R('lugar', p.llegar ? donde + h : [T('r_lugar', { l: n }), l.d ? l.d[id] : T('de_osm')].join(' ') + h + ' ' + donde, [l.id], [{ ruta: l.id }]);
+      return R('lugar', p.llegar ? donde + h : [T('r_lugar', { l: n }), l.agua ? l.agua[id] : '', l.d ? l.d[id] : T(l.v ? 'v' + l.v : 'de_osm'), l.a || ''].filter(Boolean).join(' ') + h + ' ' + donde, [l.id], [{ ruta: l.id }]);
     }
     if (p.seguridad) return R('seguridad', D.consejos.seguridad[id], [], [{ sos: 1 }]);
     if (p.camaras) return R('camaras', T('r_camaras'), [], D.camaras.map(x => ({ url: x.url, n: x.n })));
     if (p.frases) return R('frases', T('r_frases'), [], [{ ir: 'util/frases' }]);
     if (p.crucero) return R('crucero', T('r_crucero'), ['terminal'], [{ ir: 'crucero' }]);
     if (c.transporte) return R('transporte', T('r_transporte'), masCerca(l => l.cat === 'transporte'));
-    if (cats.length) { const k = cats[0]; return R('cat:' + k, T('r_cat', { c: T('c_' + k).toLocaleLowerCase(AT.LOCAL[id]) }), masCerca(l => l.cat === k && (k !== 'playa' || !l.osm), 5)); }
+    if (cats.length) { const k = cats[0]; const tipo = k === 'comer' && Object.keys(S).find(x => puntos(s, W, S[x]));
+      return R('cat:' + k, T('r_cat', { c: T(tipo ? 's_' + tipo : 'c_' + k).toLocaleLowerCase(AT.LOCAL[id]) }) + (k === 'playa' ? aviso : ''), masCerca(l => l.cat === k && !l.agua && (k !== 'playa' || !l.osm) && l.v !== 1 && (!tipo || l.s === tipo) && U.abierto(l, ctx.ahora) !== false, 5)); }
     if (p.clima || p.mar) {
       const a = ctx.vivo?.clima, b = ctx.vivo?.mar, S = []; if (a) S.push(T('r_clima', { t: Math.round(a.temp), c: T('cielo_' + a.cielo).toLocaleLowerCase(AT.LOCAL[id]), u: Math.round(a.uv) }));
       if (b && b.olas != null) S.push(T('r_mar', { o: b.olas.toFixed(1), a: Math.round(b.agua) })); if (a) S.push(T(ctx.ahora - a.hora > 36e5 ? 'dato_viejo' : 'dato_de', { h: AT.cuando ? AT.cuando(a.hora, id) : U.hora(U.minutosLocal(a.hora)) }));

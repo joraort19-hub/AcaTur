@@ -23,12 +23,22 @@ Guía turística de Acapulco que funciona sin conexión, en español, inglés, f
 
 ## Construir y probar
 ```
-python3 fuente/datos/armar.py 1        # arma datos.json (el número es la serie)
+python3 fuente/datos/armar.py 2 2026-12-31   # arma datos.json (el número es la serie)
 python3 fuente/construir.py            # firma y construye en la raíz
 node --test fuente/pruebas/motores.test.mjs
 python3 fuente/pruebas/bateria.py      # necesita Chrome y playwright
 ```
 Firmar necesita la llave privada en `fuente/llaves/privada.json` o en la variable `ACATUR_LLAVE_PRIVADA`. **Nunca se sube al repositorio.**
+
+## De dónde salen los lugares
+
+Más de 4,600 puntos del municipio. Cada ficha dice qué tan comprobada está:
+
+- **Confirmado en 2026:** guías, reseñas o prensa del año.
+- **Dos bases independientes:** INEGI (DENUE), Overture Maps (Meta, Microsoft, Foursquare, cadenas) u OpenStreetMap coinciden en nombre, giro y sitio.
+- **Directorio del INEGI:** solo esa fuente; la app pide llamar o revisar antes de ir y no lo usa en sus recomendaciones.
+
+Créditos: INEGI, Directorio Estadístico Nacional de Unidades Económicas (noviembre de 2026); Overture Maps Foundation (CDLA-Permissive 2.0); © colaboradores de OpenStreetMap (ODbL). De Google Maps no se copia nada: solo se enlaza.
 
 Cómo actualizar datos, usar un repositorio privado y encender el modelo de lenguaje: [`docs/OPERACION.md`](docs/OPERACION.md).
 

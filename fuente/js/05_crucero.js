@@ -9,9 +9,9 @@
     if (libre < MARGEN + 50) return { estado: 'poco', pasos: [] };
     const fin = op.limite - MARGEN;
     const viaje = (a, b) => { const m = U.dist(a, b); return op.taxi && m > 1100 ? { min: U.enTaxi(m), taxi: true } : { min: U.aPie(m), taxi: false }; };
-    const PESO = { quebrada: 9, fuerte: 9, zocalo: 7, sinfonia: 6, 'casa-vientos': 4, catedral: 4, caleta: 7, condesa: 6, 'capilla-paz': 7, botanico: 5, 'puerto-marques': 6, roqueta: 7, papagayo: 4, 'mercado-papagayo': 4 };
+    const PESO = { quebrada: 9, fuerte: 9, zocalo: 7, sinfonia: 6, 'casa-vientos': 4, catedral: 4, caleta: 7, condesa: 6, 'capilla-paz': 7, botanico: 5, 'puerto-marques': 6, roqueta: 7, caletilla: 6, 'corredor-puerto': 6, 'museo-mascara': 5, 'museo-naval': 4, 'yates-dinka': 5, papagayo: 4, 'mercado-papagayo': 4 };
     const G = { playa: l => l.cat === 'playa' ? 8 : 0, cultura: l => l.cat === 'cultura' ? 6 : l.cat === 'playa' ? -6 : 0, todo: () => 0 }[op.gusto || 'todo'];
-    let C = op.lugares.filter(l => !l.osm && l.dur && (op.taxi ? U.dist(T, l) < 12000 : l.paseo) && (!l.dias || l.dias.includes(op.dia)));
+    let C = op.lugares.filter(l => !l.osm && l.dur && !(l.agua && l.cat === 'playa') && (op.taxi ? U.dist(T, l) < 12000 : l.paseo) && (!l.dias || l.dias.includes(op.dia)));
     let aqui = T, h = op.desde, playas = 0; const pasos = [];
     while (pasos.length < 7) {
       let mejor = null;
@@ -22,6 +22,7 @@
         if (l.id === 'quebrada') { // la función de las 13:00; se llega 15 min antes
           if (llega > 780 || 765 - llega > 45) continue; llega = Math.max(llega, 765);
         }
+        if (l.hr && l.hr[1] && (llega < U.aMin(l.hr[1]) || llega + dur > U.aMin(l.hr[2]))) continue;
         if (llega + dur + viaje(l, T).min > fin) continue;
         const valor = ((PESO[l.id] || 3) + G(l)) / (v.min + dur * .35 + 12) * (l.id === 'quebrada' ? 4 : 1);
         if (!mejor || valor > mejor.valor) mejor = { l, v, dur, llega, valor };
