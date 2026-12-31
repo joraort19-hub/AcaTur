@@ -1,0 +1,39 @@
+name: Renovar base de lugares
+# El día 3 de cada mes cruza INEGI, Overture y OpenStreetMap y abre una propuesta. No publica nada: espera tu aprobación (Merge).
+on:
+  schedule: [{ cron: '17 9 3 * *' }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+concurrency: renovar
+jobs:
+  renovar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install duckdb
+      - name: Descargar y cruzar
+        id: base
+        run: |
+          set -euo pipefail
+          EDICION=$(curl -sf --retry 5 --retry-delay 20 "https://overturemaps-us-west-2.s3.amazonaws.com/?list-type=2&prefix=release/&delimiter=/" | grep -oE 'release/[0-9]{4}-[0-9]{2}-[0-9]{2}\.[0-9]+' | sort | tail -1 | cut -d/ -f2)
+          cp fuente/datos/datos.json /tmp/antes.json
+          SERIE=$(( $(python3 -c "import json;print(json.load(open('/tmp/antes.json'))['serie'])") + 1 ))
+          cd fuente/datos && python3 recolectar.py /tmp/trabajo "$EDICION" && python3 armar.py "$SERIE" "$(date +%F)"
+          python3 informe.py /tmp/antes.json datos.json > /tmp/informe.md && echo "alto=no" >> "$GITHUB_OUTPUT" || echo "alto=si" >> "$GITHUB_OUTPUT"
+          echo '{"es":["Lugares renovados con las bases más recientes."],"en":["Places refreshed from the latest databases."],"fr":["Lieux mis à jour avec les bases les plus récentes."],"it":["Luoghi aggiornati con le banche dati più recenti."],"zh":["已用最新数据库更新地点。"]}' > novedades.json
+          echo "edicion=$EDICION" >> "$GITHUB_OUTPUT"
+      - run: node --test fuente/pruebas/*.test.mjs servidor/*.test.mjs
+      - name: Abrir la propuesta
+        env: { GH_TOKEN: "${{ github.token }}", EDICION: "${{ steps.base.outputs.edicion }}", ALTO: "${{ steps.base.outputs.alto }}" }
+        run: |
+          git diff --quiet -- fuente/datos && { echo "Sin cambios"; exit 0; }
+          RAMA="base-$(date +%Y-%m)"
+          git config user.name "AcaTur" && git config user.email "actions@users.noreply.github.com"
+          git checkout -b "$RAMA" && git add fuente/datos && git commit -qm "Base de lugares, Overture $EDICION" && git push -qf origin "$RAMA"
+          TITULO="Renovar la base de lugares ($(date +%m/%Y))"; [ "$ALTO" = si ] && TITULO="ALTO, revisar: $TITULO"
+          gh pr create --title "$TITULO" --body-file /tmp/informe.md --head "$RAMA" --base main || gh pr edit "$RAMA" --body-file /tmp/informe.md

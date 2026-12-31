@@ -43,14 +43,14 @@
   U.nombres = l => { let r = guardado.get(l); if (!r) guardado.set(l, r = (typeof l.n === 'string' ? [l.n] : Object.values(l.n)).map(n => U.normal(n))); return r; };
   const textos = new WeakMap();
   U.texto = l => { let r = textos.get(l); if (!r) textos.set(l, r = U.nombres(l).join(' ') + ' ' + U.normal(AT.TX['c_' + l.cat].join(' ') + (l.s ? ' ' + AT.TX['s_' + l.s].join(' ') : '') + ' ' + (l.a || ''))); return r; };
-  U.nombre = (l, id) => typeof l.n === 'string' ? l.n : l.n[id] || l.n.es;
+  U.nombre = (l, id) => l.cat === 'bano' || l.cat === 'estaciona' ? AT.t('c_' + l.cat, null, id) : typeof l.n === 'string' ? l.n : l.n[id] || l.n.es;
   U.rutas = l => ({
     google: `https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}`,
     apple: `https://maps.apple.com/?daddr=${l.lat},${l.lon}`,
     waze: `https://waze.com/ul?ll=${l.lat},${l.lon}&navigate=yes`,
   });
   // Buscar en Google Maps: ahí están las reseñas, las fotos y el horario de hoy. Solo se enlaza; no se copia nada.
-  U.google = l => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(typeof l === 'string' ? l + ' Acapulco' : l.v || l.t ? `${U.nombre(l, 'es')}, ${l.a ? l.a + ', ' : ''}Acapulco, Gro.` : l.osm ? `${l.lat},${l.lon}` : U.nombre(l, 'es') + ', Acapulco, Gro.');
+  U.google = l => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(typeof l === 'string' ? l + ' Acapulco' : ['bano', 'estaciona', 'acceso'].includes(l.cat) ? `${l.lat},${l.lon}` : l.v || l.t ? `${U.nombre(l, 'es')}, ${l.a ? l.a + ', ' : ''}Acapulco, Gro.` : l.osm ? `${l.lat},${l.lon}` : U.nombre(l, 'es') + ', Acapulco, Gro.');
   // Horario publicado hr: [días, abre, cierra]. true = abierto, false = cerrado, null = no se sabe.
   U.abierto = (l, f = Date.now()) => {
     if (!l.hr) return null; const [D, a, c] = l.hr, d = U.diaLocal(f), m = U.minutosLocal(f); if (!a || !c) return D.includes(d) ? null : false;

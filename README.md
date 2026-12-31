@@ -5,6 +5,10 @@ Guía turística de Acapulco que funciona sin conexión, en español, inglés, f
 **Abrir:** https://joraort19-hub.github.io/AcaTur/
 
 ## Qué hace
+- **Paseos:** itinerarios de 1 a 3 días, audioguías en 5 idiomas, pasaporte con sellos, rutas de sabor, antes y ahora, agenda y crucero.
+- **Seguridad:** semáforo de playas, refugios, ruta a terreno alto, ficha médica en el teléfono y aviso a la familia.
+- **Rutas a pie sin internet**, con opción sin escaleras ni pendientes fuertes.
+- **Tablero de Turismo** (`tablero.html`): qué buscan, qué no encuentran, opiniones, altas de negocios y banderas. Necesita el servidor.
 - **Ahora:** clima, mar, UV, lugares cercanos y avisos de sismo y ciclón.
 - **Mapa:** calles de Acapulco dentro de la app. No necesita señal.
 - **Mirador:** apunta el teléfono y cada lugar aparece en su dirección real (brújula y cámara).

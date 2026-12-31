@@ -9,7 +9,7 @@ const permitido = (ip, tope, ahora) => { // por persona y tope global diario. En
   const u = usos.get(ip) || { n: 0, t: [] }; u.t = u.t.filter(x => ahora - x < 6e4); if (dia.n >= tope || u.n >= LIM.porDia || u.t.length >= LIM.porMinuto) return false;
   u.n++; u.t.push(ahora); usos.set(ip, u); dia.n++; return true;
 };
-const cargar = async (url, traer, ahora) => {
+export const cargar = async (url, traer, ahora) => {
   if (base && ahora - baseHora < 36e5) return base;
   try { const m = JSON.parse((await (await traer(url + 'manifiesto.json')).json()).cuerpo), r = await traer(url + m.archivo); if (!r.ok) throw Error('datos'); base = await r.json(); baseHora = ahora; } catch (e) { if (!base) throw e; }
   return base;

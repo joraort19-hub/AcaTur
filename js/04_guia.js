@@ -18,6 +18,7 @@
   const C = { // categorías
     playa: 'playa playas beach beaches plage plages spiaggia spiagge 海滩 沙滩', comer: 'comer comida restaurante restaurantes desayunar cenar mariscos tacos hambre cafe food eat restaurant restaurants dinner lunch breakfast hungry seafood coffee manger faim diner dejeuner ristorante ristoranti mangiare fame cena colazione 吃 餐厅 美食 饭 咖啡 海鲜',
     noche: 'noche bar bares antro antros discoteca nightlife club clubs nightclub soiree boite notte locali 酒吧 夜生活 夜店', dormir: 'hotel hoteles hospedaje dormir hotels sleep hebergement dormire alloggio 酒店 住宿 宾馆',
+    bano: 'bano banos sanitario sanitarios wc regadera toilet toilets restroom bathroom toilettes bagno bagni gabinetto 厕所 洗手间 卫生间', estaciona: 'estacionamiento estacionar parking park parcheggio parcheggiare garer 停车场 停车',
     farmacia: 'farmacia farmacias medicina medicinas pharmacy drugstore medicine pharmacie medicaments farmacie medicine 药店 药', salud: 'hospital hospitales medico doctor clinica hospitals doctor clinic hopital medecin ospedale medico 医院 医生',
     banco: 'banco bancos cajero cajeros atm bank banks cash banque distributeur banca bancomat 银行 取款 取钱', compras: 'compras artesanias artesania recuerdos plaza mercado mercados shopping souvenirs crafts market mall marche artisanat souvenir mercato artigianato negozi 购物 纪念品 市场 商场',
     super: 'super supermercado supermercados supermarket groceries supermarche supermercato spesa 超市', transporte: 'taxi taxis autobus autobuses camion acabus transporte aeropuerto bus buses airport transport aeroport autobus aeroporto trasporto 出租车 公交 机场 交通 巴士',
@@ -87,6 +88,7 @@
     if (p.emergencia && !/frase|phrase|frasi/.test(s)) { const x = D.telefonos.find(x => x.id === 'capta'); return R('emergencia', T('r_emergencia', { t: x.tel.replace(/(\d{3})(\d{3})(\d+)/, '$1 $2 $3') }), masCerca(l => l.hosp || (l.cat === 'salud' && !l.v), 2), [{ sos: 1 }]); }
     const m = G.cambio(texto, ctx.vivo?.cambio?.v); if (m) { const f = n => n.toLocaleString(AT.LOCAL[id], { maximumFractionDigits: 2 }); return R('cambio', T('r_cambio', { a: f(m.v), m: m.de, b: f(m.r), n: m.a }) + ' ' + T('cambio_nota', { d: ctx.vivo.cambio.dia }), [], [{ ir: 'util/cambio' }]); }
     if (/\d/.test(s) && Object.keys(MON).some(k => puntos(s, W, MON[k]))) return R('cambio', T('cambio_no'));
+    if (D.playas && /semaforo|bandera|flag|drapeau|bandiera|信号灯|旗/.test(s)) { const O = { verde: 0, amarillo: 1, gris: 2, rojo: 3 }, P = AT.Dia.playas(D, ctx.vivo, ctx.ahora, ctx.vivo?.banderas).sort((a, b) => O[a.color] - O[b.color]); return R('semaforo', T('r_semaforo') + ' ' + P.map(x => U.nombre(x.l, id) + ': ' + T('sem_' + x.color).toLocaleLowerCase(AT.LOCAL[id])).join('; ') + '.', P.slice(0, 3).map(x => x.l.id), [{ ir: 'util/playas' }]); }
     if (p.calma && (c.playa || p.mar || p.calma > 1 || !cats.length)) return R('calma', T('r_calma') + aviso, masCerca(l => l.mar === 'calmo' && !l.agua), [{ consejo: 'mar' }]);
     if (p.atardecer) return R('atardecer', T('r_atardecer', { h: U.hora(U.solDelDia(U.fechaLocal(ctx.ahora)).pone) }), ['sinfonia', 'angosta', 'pie-cuesta', 'capilla-paz']);
     const l = G.lugar(texto, L);
@@ -101,8 +103,9 @@
     if (p.frases) return R('frases', T('r_frases'), [], [{ ir: 'util/frases' }]);
     if (p.crucero) return R('crucero', T('r_crucero'), ['terminal'], [{ ir: 'crucero' }]);
     if (c.transporte) return R('transporte', T('r_transporte'), masCerca(l => l.cat === 'transporte'));
+    if (cats[0] === 'bano') return R('cat:bano', T('r_bano'), masCerca(l => l.cat === 'bano', 4));
     if (cats.length) { const k = cats[0]; const tipo = k === 'comer' && Object.keys(S).find(x => puntos(s, W, S[x]));
-      return R('cat:' + k, T('r_cat', { c: T(tipo ? 's_' + tipo : 'c_' + k).toLocaleLowerCase(AT.LOCAL[id]) }) + (k === 'playa' ? aviso : ''), masCerca(l => l.cat === k && !l.agua && (k !== 'playa' || !l.osm) && l.v !== 1 && (!tipo || l.s === tipo) && U.abierto(l, ctx.ahora) !== false, 5)); }
+      return R('cat:' + k, T('r_cat', { c: T(tipo ? 's_' + tipo : 'c_' + k).toLocaleLowerCase(AT.LOCAL[id]) }) + (k === 'playa' ? aviso : ''), masCerca(l => l.cat === k && !l.agua && (k !== 'playa' || !l.osm) && (l.v !== 1 || k === 'estaciona') && (!tipo || l.s === tipo) && U.abierto(l, ctx.ahora) !== false, 5)); }
     if (p.clima || p.mar) {
       const a = ctx.vivo?.clima, b = ctx.vivo?.mar, S = []; if (a) S.push(T('r_clima', { t: Math.round(a.temp), c: T('cielo_' + a.cielo).toLocaleLowerCase(AT.LOCAL[id]), u: Math.round(a.uv) }));
       if (b && b.olas != null) S.push(T('r_mar', { o: b.olas.toFixed(1), a: Math.round(b.agua) })); if (a) S.push(T(ctx.ahora - a.hora > 36e5 ? 'dato_viejo' : 'dato_de', { h: AT.cuando ? AT.cuando(a.hora, id) : U.hora(U.minutosLocal(a.hora)) }));

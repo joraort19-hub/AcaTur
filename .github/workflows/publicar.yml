@@ -1,0 +1,22 @@
+name: Publicar datos aprobados
+# Al aceptar la propuesta, firma y publica. Necesita el secreto ACATUR_LLAVE_PRIVADA.
+on:
+  push: { branches: [main], paths: ['fuente/datos/datos.json'] }
+permissions: { contents: write }
+concurrency: publicar
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Firmar y construir
+        env: { ACATUR_LLAVE_PRIVADA: "${{ secrets.ACATUR_LLAVE_PRIVADA }}" }
+        run: |
+          S=$(python3 -c "import json;print(json.load(open('fuente/datos/datos.json'))['serie'])"); P=$(python3 -c "import json;print(json.loads(json.load(open('datos/manifiesto.json'))['cuerpo'])['serie'])")
+          if [ "$S" -le "$P" ]; then echo "La serie $S ya está publicada"; exit 0; fi
+          [ -n "$ACATUR_LLAVE_PRIVADA" ] || { echo "::error::Falta el secreto ACATUR_LLAVE_PRIVADA"; exit 1; }
+          node --test fuente/pruebas/*.test.mjs && python3 fuente/construir.py
+          git config user.name "AcaTur" && git config user.email "actions@users.noreply.github.com"
+          git add -A -- datos sw.js version.json index.html && git commit -qm "Datos serie $S" && git push -q

@@ -1,5 +1,11 @@
+# Copia a un archivo .env fuera del repositorio. Nunca subas las claves.
 ANTHROPIC_API_KEY=
+CLAVE_TABLERO=
 ORIGENES=https://joraort19-hub.github.io
 DATOS_URL=https://joraort19-hub.github.io/AcaTur/datos/
+MODELO=claude-haiku-5-5
 TOPE_DIARIO=2000
-# TRAS_PROXY=1 si hay un proxy inverso (nginx, Caddy) delante
+TOPE_FOTOS=400
+BD=/var/lib/acatur/acatur.sqlite
+PUERTO=8787
+TRAS_PROXY=1

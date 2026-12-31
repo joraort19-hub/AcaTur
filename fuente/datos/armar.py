@@ -2,6 +2,8 @@
 import collections, difflib, hashlib, json, math, pathlib, re, sys, unicodedata
 from fichas import F
 from destacados import DEST
+from mas import MAS, servicios, ACCESIBLES
+from verificados import VERIFICADOS
 from utiles import FRASES, TELEFONOS, CONSULADOS, CAMARAS, CRUCEROS, CONSEJOS, AVISOS
 A = pathlib.Path(__file__).parent; I = ['es', 'en', 'fr', 'it', 'zh']; par = lambda L: dict(zip(I, L))
 serie, fecha = int(sys.argv[1]), sys.argv[2]
@@ -37,6 +39,10 @@ for k, x in enumerate(SER):
 for q in L: # nombres oficiales largos del INEGI → como los conoce la gente
     if q['cat'] == 'salud': q['n'] = SALUD.get(q['n'], q['n']); q.update({'hosp': 1} if re.search('Hospital|Cruz Roja|Torre Médica', q['n']) else {})
 alta(dict(cat='salud', lat=16.87333, lon=-99.88674, n='Cruz Roja Mexicana', osm=1, v=2, x='O', hosp=1))
+# Altas aprobadas en el tablero (negocios.json): entran como verificadas por Turismo
+f = A / 'negocios.json'
+for x in json.loads(f.read_text('utf8')) if f.exists() else []:
+    q = dict(cat=x['tipo'], lat=x['lat'], lon=x['lon'], n=x['nombre'], a=x['direccion'], osm=1, v=3, x='T', t=re.sub(r'\D', '', x['telefono'])[-10:], f=['Turismo de Acapulco, alta verificada', x['alta']], ok=x['alta']); q.update({'s': 'mexicana'} if x['tipo'] == 'comer' else {}); q.update({'w': x['web']} if x.get('web') else {}); q.update({'acc': 1} if x.get('accesible') else {}); alta(q)
 # Playas, mercados y transporte: solo OpenStreetMap (no son negocios que cierren)
 ARR = {'Terminal de Autobuces Estrella Blanca': 'Terminal de autobuses Estrella Blanca (Ejido)', 'Acabús Encino;Fraccionamiento El Roble': 'Acabús Encino', 'Collectivos para Cumbres (Jardin Botanico, La Capilla de la Paz)': 'Colectivos a Cumbres (Jardín Botánico, Capilla de la Paz)'}
 for p in sorted(json.loads((A / 'osm.json').read_text('utf8')), key=lambda p: (p.get('name') or '', p['lat'], p['lon'])):
@@ -45,6 +51,13 @@ for p in sorted(json.loads((A / 'osm.json').read_text('utf8')), key=lambda p: (p
     n = re.sub(r'^(Acab[uú]s) "(.+)"$', r'Acabús \2', ARR.get(n, n)); q = dict(cat=cat, lat=p['lat'], lon=p['lon'], n=n, osm=1, v=2, x='O')
     if any(limpio(n) == limpio(w['n']) and metros(q, w) < 250 for w in L[len(F):]) or (cat == 'playa' and any(metros(q, w) < 160 for w in L[:len(F)])): continue
     alta(q)
-D = dict(serie=serie, fecha=fecha, lugares=L, frases=FRASES, telefonos=TELEFONOS, consulados=CONSULADOS, camaras=CAMARAS, cruceros=CRUCEROS, consejos=CONSEJOS, avisos=AVISOS)
+for q in servicios():
+    if q['cat'] != 'bano' or not any(w['cat'] == 'bano' and metros(q, w) < 20 for w in L): alta(q)
+for n, la, lo in ACCESIBLES:
+    c = sorted((metros(w, dict(lat=la, lon=lo)), k) for k, w in enumerate(L) if isinstance(w['n'], str) and n in w['n']); assert c and c[0][0] < 120, n; L[c[0][1]]['acc'] = 1
+alta(dict(cat='ver', lat=16.85749, lon=-99.89109, n='Parque Incluyente El Golfito', osm=1, v=3, x='WD', acc=1, f=['Ayuntamiento de Acapulco', '2023-08']))
+for i, v in VERIFICADOS.items(): next(w for w in L if w['id'] == i)['ok'] = v
+for k in {l['id'] for g in (MAS['playas']['l'],) for l in [dict(id=x[0]) for x in g]} | {i for r in MAS['sabores'] for i in r['l']} | {e[3] for e in MAS['eventos']} | {a['lugar'] for a in MAS['antes']}: assert k in usados, k
+D = dict(serie=serie, fecha=fecha, lugares=L, frases=FRASES, telefonos=TELEFONOS, consulados=CONSULADOS, camaras=CAMARAS, cruceros=CRUCEROS, consejos=CONSEJOS, avisos=AVISOS, **MAS)
 t = json.dumps(D, ensure_ascii=False, separators=(',', ':')); (A / 'datos.json').write_text(t, encoding='utf8')
 C = collections.Counter; print(len(L), 'lugares', len(t.encode()) // 1024, 'KB', dict(C(x['cat'] for x in L)), 'verificación', dict(C(x.get('v', 'ficha') for x in L)))

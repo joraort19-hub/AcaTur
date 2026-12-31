@@ -1,6 +1,6 @@
 // Mapa sin conexión: un solo archivo con las calles de Acapulco, dibujado en el teléfono.
 (() => {
-  const { U, E } = AT, M = { cat: 'todos', q: '', sub: '' }; let mapa, yo, proto, listo = false;
+  const { U, E } = AT, M = { cat: 'todos', q: '', sub: '', acc: false, trazo: null }; let mapa, yo, proto, listo = false;
   const oscuro = () => document.documentElement.dataset.tema === 'oscuro';
   const estilo = async () => {
     const F = { ...basemaps.namedFlavor(oscuro() ? 'dark' : 'light'), ...(oscuro() ? { background: '#1d1629', earth: '#2a2039', water: '#143c4c', buildings: '#362a49', park_a: '#2c3a3a', park_b: '#2c4038', wood_a: '#2a3836', wood_b: '#2a3836', scrub_a: '#2a3438', scrub_b: '#2a3438', beach: '#5a4a45', sand: '#5a4a45', major: '#6a5684', highway: '#86658f', minor_a: '#4a3b60', minor_b: '#4a3b60', other: '#3f3253', link: '#5d4b75' } : { background: '#fdeed6', earth: '#fdeed6', water: '#8cc6d6', buildings: '#f1ddc0', park_a: '#d3dfb4', park_b: '#c4d8a6', wood_a: '#d8e2bd', wood_b: '#cddcb0', scrub_a: '#e3e6c4', scrub_b: '#dce3bd', beach: '#fbd99a', sand: '#fbd99a', major: '#fffaf0', highway: '#f7c98a', minor_a: '#fffaf0', minor_b: '#fffaf0', minor_service: '#fffaf0', link: '#fffaf0', other: '#fff4e2', pedestrian: '#f6e2c6', hospital: '#f8d9d2', school: '#f3e3d8', military: '#ecdcc6', industrial: '#efe0cc', aerodrome: '#e8dcd6' }) }; delete F.pois;
@@ -12,6 +12,7 @@
     const q = U.normal(M.q), L = AT.app.datos.lugares; let r;
     if (q) { const W = q.split(' '); r = L.filter(l => { const s = U.texto(l); return W.every(w => s.includes(w)); }); }
     else r = M.cat === 'todos' ? L.filter(l => l.top) : L.filter(l => l.cat === M.cat && (M.cat !== 'comer' || !M.sub || l.s === M.sub));
+    if (M.acc) r = (q || M.cat !== 'todos' ? r : L).filter(l => l.acc);
     const o = AT.app.origen(); return r.map(l => ({ l, m: U.dist(o, l) })).sort((a, b) => a.m - b.m);
   };
   const geo = () => ({ type: 'FeatureCollection', features: M.filtrar().map(({ l }) => ({ type: 'Feature', geometry: { type: 'Point', coordinates: [l.lon, l.lat] }, properties: { id: l.id, cat: l.cat, n: U.nombre(l, AT.idioma), o: l.top ? 0 : l.osm ? 5 - (l.v || 2) : 1 } })) });
@@ -20,10 +21,14 @@
     const color = ['match', ['get', 'cat'], ...Object.entries(E.COLOR).flat(), '#5c4a72']; // con muchos lugares: un punto por cada uno y el icono en cuanto cabe
     mapa.addLayer({ id: 'puntos', type: 'circle', source: 'lugares', paint: { 'circle-color': color, 'circle-radius': ['interpolate', ['linear'], ['zoom'], 11, 2.4, 15, 5.5], 'circle-stroke-color': '#fffbf3', 'circle-stroke-width': 1 } });
     mapa.addLayer({ id: 'lugares', type: 'symbol', source: 'lugares', layout: { 'icon-image': ['get', 'cat'], 'icon-allow-overlap': true, 'icon-size': 1, 'symbol-sort-key': ['get', 'o'], 'text-field': ['get', 'n'], 'text-font': ['Noto Sans Medium'], 'text-size': 13, 'text-offset': [0, 1.5], 'text-anchor': 'top', 'text-optional': true, 'text-max-width': 9 }, paint: { 'text-color': oscuro() ? '#fbf0e0' : '#2e2340', 'text-halo-color': oscuro() ? '#1d1629' : '#fffbf3', 'text-halo-width': 1.8 } });
-    denso(); listo = true; document.documentElement.dataset.mapa = 'listo';
+    denso(); listo = true; M.trazar(); document.documentElement.dataset.mapa = 'listo';
   };
   const denso = (n = M.filtrar().length) => { mapa.setLayoutProperty('lugares', 'icon-allow-overlap', n < 90); mapa.setLayoutProperty('puntos', 'visibility', n < 90 ? 'none' : 'visible'); };
   M.pintar = (ajustar) => { if (!listo) return; const g = geo(); mapa.getSource('lugares').setData(g); denso(g.features.length); if (ajustar && g.features.length) { const b = new maplibregl.LngLatBounds(); g.features.slice(0, 25).forEach(f => b.extend(f.geometry.coordinates)); mapa.fitBounds(b, { padding: { top: 150, bottom: 90, left: 50, right: 50 }, maxZoom: 15, duration: 500 }); } };
+  M.trazar = () => { // ruta a pie sobre el mapa
+    if (!listo) return; const d = { type: 'Feature', geometry: { type: 'LineString', coordinates: M.trazo || [] }, properties: {} }, s = mapa.getSource('trazo'); if (s) s.setData(d); else { mapa.addSource('trazo', { type: 'geojson', data: d }); mapa.addLayer({ id: 'trazo-b', type: 'line', source: 'trazo', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fffbf3', 'line-width': 9 } }, 'puntos'); mapa.addLayer({ id: 'trazo', type: 'line', source: 'trazo', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#f46a4e', 'line-width': 5 } }, 'puntos'); }
+    if (M.trazo) { const b = new maplibregl.LngLatBounds(); M.trazo.forEach(p => b.extend(p)); mapa.fitBounds(b, { padding: { top: 170, bottom: 190, left: 50, right: 50 }, maxZoom: 16.5, duration: 500 }); }
+  };
   M.abrir = async (caja, foco) => {
     M.cerrar();
     try {

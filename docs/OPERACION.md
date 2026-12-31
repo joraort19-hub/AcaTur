@@ -4,6 +4,49 @@
 
 `cd fuente/datos && pip install duckdb && python3 recolectar.py /ruta/de/trabajo AAAA-MM-DD.0` descarga el DENUE del INEGI, Overture (la fecha es la de su última edición) y OpenStreetMap, los cruza y escribe `servicios.json`. Usa una carpeta de trabajo vacía para forzar la descarga. Después, `armar.py`. Los confirmados a mano están en `destacados.py`; los avisos con fecha de término, en `utiles.py` (`AVISOS`). Si Cofepris levanta el aviso de Caleta e Icacos, quita `agua=AGUA` en `fichas.py` y vacía `AVISOS`.
 
+## Renovación mensual con tu aprobación
+
+El día 3 de cada mes, `.github/workflows/renovar.yml` cruza las bases, corre las pruebas y abre una propuesta (Pull request) con lo que entra y lo que sale. Nada cambia hasta que la aceptas con **Merge**; entonces `publicar.yml` firma y publica. Si desaparecen fichas o confirmados, el título empieza con «ALTO».
+
+Se prepara una sola vez, en GitHub, *Settings* del repositorio:
+
+1. *Actions → General → Workflow permissions*: marca «Allow GitHub Actions to create and approve pull requests».
+2. *Secrets and variables → Actions → New repository secret*: nombre `ACATUR_LLAVE_PRIVADA`, valor el contenido completo de `AcaTur-llave-privada.json`.
+
+Para probarla sin esperar: pestaña *Actions → Renovar base de lugares → Run workflow*.
+
+## Verificar lugares en persona
+
+Abre `https://joraort19-hub.github.io/AcaTur/#verificar` en el teléfono, estando en la calle. Muestra lo que hay a menos de 150 m; marca abierto, cerrado o dato mal, y descarga `verificados.json`. Ponlo en `fuente/datos/` y publica: los abiertos salen con el sello y la fecha. Los cerrados se quitan a mano de `servicios.json`.
+
+## Encender el servidor
+
+Sin servidor, la app funciona completa sin internet. Con él se encienden: el modelo de lenguaje, el traductor de menús por foto, el reconocimiento por foto, la ubicación en vivo para la familia, las altas de negocios, las opiniones y el tablero. Elige una de las dos:
+
+**Cloudflare Workers** (sin máquina propia). Necesitas una cuenta tuya de Cloudflare y otra de la consola de Claude.
+
+1. `cd servidor && npx wrangler login`
+2. `npx wrangler d1 create acatur` y copia el `database_id` en `wrangler.toml`
+3. `npx wrangler secret put ANTHROPIC_API_KEY` y `npx wrangler secret put CLAVE_TABLERO` (16 caracteres o más, inventada por ti)
+4. `npx wrangler deploy`: te da una dirección `https://acatur.TU-CUENTA.workers.dev`
+
+**Servidor propio** (Node 22.13 o más reciente, detrás de nginx o Caddy con HTTPS). Copia `ejemplo.variables` a un `.env` fuera del repositorio, llénalo y corre `node --env-file=/ruta/.env servidor.mjs`.
+
+Después, en ambos casos: pon la dirección en `asistente: ''` de `fuente/js/00_config.js`, sube `version`, construye y publica. El tablero queda en `https://joraort19-hub.github.io/AcaTur/tablero.html`.
+
+Pon un límite de gasto mensual en la consola de Claude. Los topes propios están en `TOPE_DIARIO` y `TOPE_FOTOS`.
+
+## Qué guarda el servidor
+
+- Opiniones: día, idioma y texto, sin correos ni teléfonos. Sin nombre, sin IP.
+- Búsquedas: palabra, idioma, día y cuántas veces, solo de quien lo activó. El tablero enseña una palabra a partir de tres repeticiones.
+- Ubicación en vivo: cifrada en el teléfono; la llave va en la liga y el servidor no puede leerla. Se borra a las 6 horas o al dejar de compartir.
+- Fotos y preguntas: se envían al modelo y no se guardan.
+
+## Audioguías
+
+Los guiones están en `fuente/datos/guiones.py`. Para grabarlas: descarga `kokoro-v1.0.onnx` y `voices-v1.0.bin` del proyecto kokoro-onnx, `pip install kokoro-onnx soundfile misaki pypinyin jieba cn2an ordered-set` y `python3 fuente/herramientas/voces.py CARPETA`. Solo vuelve a grabar lo que cambió.
+
 ## Encender el mapa de Google
 
 1. En Google Cloud crea un proyecto, activa **Maps Embed API** y crea una llave.
@@ -30,15 +73,8 @@ La app no puede leer un repositorio privado sin llevar dentro una llave que cual
 
 Si la llave privada se pierde o se filtra: `node fuente/herramientas/firmar.mjs llaves` (borra antes la carpeta `llaves`), copia `llaves/publica.json` a `fuente/publica.json` y publica una versión nueva de la aplicación.
 
-## 4. Encender el modelo de lenguaje
-Modelo propuesto: **Claude Haiku 5.5** (`claude-haiku-5-5`).
-1. Crea una llave en https://platform.claude.com y ponle un límite de gasto mensual.
-2. Elige dónde corre `servidor/asistente.mjs`:
-   - **Servidor propio:** Node 20 o posterior, variables de `servidor/ejemplo.variables`, y HTTPS con un proxy (Caddy o nginx; entonces `TRAS_PROXY=1`). `node servidor/asistente.mjs`.
-   - **Cloudflare Workers:** el archivo ya exporta `fetch`; las mismas variables, con la llave como *secret*. Los límites viven en memoria: añade una regla de *rate limiting* en Cloudflare.
-3. Escribe su dirección HTTPS en `asistente` de `fuente/js/00_config.js`, sube la versión, construye y publica.
-
-El servidor solo acepta la dirección de la app, limita a 8 preguntas por minuto y 60 por día por persona, y a `TOPE_DIARIO` en total. No guarda conversaciones. Si falla, contesta el guía local.
+## 4. Modelo de lenguaje
+Modelo propuesto: **Claude Haiku 5.5** (`claude-haiku-5-5`). Se enciende con el servidor completo: sigue «Encender el servidor», arriba. Límites: 8 preguntas por minuto y 60 por día por persona, 20 fotos por día por persona, y los topes totales de `TOPE_DIARIO` y `TOPE_FOTOS`. No guarda conversaciones. Si falla, contesta el guía sin conexión.
 
 ## 5. Antes de usarla como app oficial
 - Validar con Turismo municipal y CAPTA los teléfonos, horarios, costos y lugares.

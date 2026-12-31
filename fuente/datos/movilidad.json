@@ -1,0 +1,1453 @@
+{
+"refugios": [
+{
+"k": 1,
+"linea": 42,
+"cap": 150,
+"lat": 16.92053,
+"lon": -99.96082
+},
+{
+"k": 2,
+"linea": 47,
+"cap": 150,
+"lat": 16.79858,
+"lon": -99.80103
+},
+{
+"k": 3,
+"linea": 51,
+"cap": 180,
+"lat": 16.91357,
+"lon": -99.95724
+},
+{
+"k": 4,
+"linea": 54,
+"cap": 450,
+"lat": 16.89223,
+"lon": -99.95109
+},
+{
+"k": 5,
+"linea": 58,
+"cap": 200,
+"lat": 16.88238,
+"lon": -99.9488
+},
+{
+"k": 6,
+"linea": 62,
+"cap": 60,
+"lat": 16.8776,
+"lon": -99.93773
+},
+{
+"k": 7,
+"linea": 65,
+"cap": 550,
+"lat": 16.86351,
+"lon": -99.90798
+},
+{
+"k": 8,
+"linea": 69,
+"cap": 400,
+"lat": 16.87532,
+"lon": -99.90594
+},
+{
+"k": 9,
+"linea": 74,
+"cap": 150,
+"lat": 16.87934,
+"lon": -99.89669
+},
+{
+"k": 10,
+"linea": 78,
+"cap": 200,
+"lat": 16.87404,
+"lon": -99.89165
+},
+{
+"k": 11,
+"linea": 81,
+"cap": 200,
+"lat": 16.86953,
+"lon": -99.88623
+},
+{
+"k": 12,
+"linea": 84,
+"cap": 200,
+"lat": 16.875239,
+"lon": -99.880499
+},
+{
+"k": 13,
+"linea": 87,
+"cap": 500,
+"lat": 16.87631,
+"lon": -99.87573
+},
+{
+"k": 14,
+"linea": 91,
+"cap": 500,
+"lat": 16.86596,
+"lon": -99.861834
+},
+{
+"k": 15,
+"linea": 95,
+"cap": 200,
+"lat": 16.85504,
+"lon": -99.84622
+},
+{
+"k": 16,
+"linea": 99,
+"cap": 100,
+"lat": 16.84152,
+"lon": -99.84153
+},
+{
+"k": 17,
+"linea": 104,
+"cap": 100,
+"lat": 16.82736,
+"lon": -99.84191
+},
+{
+"k": 18,
+"linea": 111,
+"cap": 280,
+"lat": 16.89308,
+"lon": -99.8422
+},
+{
+"k": 19,
+"linea": 114,
+"cap": 360,
+"lat": 16.90118,
+"lon": -99.83688
+},
+{
+"k": 20,
+"linea": 118,
+"cap": 250,
+"lat": 16.90318,
+"lon": -99.82867
+},
+{
+"k": 21,
+"linea": 122,
+"cap": 280,
+"lat": 16.90696,
+"lon": -99.83283
+},
+{
+"k": 22,
+"linea": 126,
+"cap": 280,
+"lat": 16.9101,
+"lon": -99.8151
+},
+{
+"k": 23,
+"linea": 130,
+"cap": 60,
+"lat": 16.916402,
+"lon": -99.817741
+},
+{
+"k": 24,
+"linea": 134,
+"cap": 900,
+"lat": 16.890305,
+"lon": -99.824142
+},
+{
+"k": 25,
+"linea": 139,
+"cap": 440,
+"lat": 16.889649,
+"lon": -99.834506
+},
+{
+"k": 26,
+"linea": 144,
+"cap": 80,
+"lat": 16.879482,
+"lon": -99.822685
+},
+{
+"k": 27,
+"linea": 149,
+"cap": 100,
+"lat": 16.87922,
+"lon": -99.82128
+},
+{
+"k": 28,
+"linea": 154,
+"cap": 120,
+"lat": 16.85386,
+"lon": -99.81305
+},
+{
+"k": 29,
+"linea": 159,
+"cap": 160,
+"lat": 16.848567,
+"lon": -99.8161117
+},
+{
+"k": 30,
+"linea": 163,
+"cap": 260,
+"lat": 16.81155,
+"lon": -99.81906
+},
+{
+"k": 31,
+"linea": 168,
+"cap": 200,
+"lat": 16.83001,
+"lon": -99.79517
+},
+{
+"k": 32,
+"linea": 174,
+"cap": 150,
+"lat": 16.749353,
+"lon": -99.741052
+},
+{
+"k": 33,
+"linea": 179,
+"cap": 60,
+"lat": 16.74954,
+"lon": -99.74148
+},
+{
+"k": 34,
+"linea": 183,
+"cap": 300,
+"lat": 16.82807,
+"lon": -99.81647
+}
+],
+"accesos": [
+{
+"lat": 16.83771,
+"lon": -99.90745,
+"n": "Playa Larga"
+},
+{
+"lat": 16.84211,
+"lon": -99.9115,
+"n": "Playa Manzanillo"
+},
+{
+"lat": 16.85819,
+"lon": -99.87293,
+"n": "Playa El Morro"
+},
+{
+"lat": 16.85081,
+"lon": -99.85549,
+"n": "Playa Icacos"
+},
+{
+"lat": 16.79511,
+"lon": -99.83835,
+"n": "Playa Majahua"
+},
+{
+"lat": 16.84228,
+"lon": -99.91425,
+"n": "Playa La Angosta"
+},
+{
+"lat": 16.89909,
+"lon": -99.96809,
+"n": "Playa Pie de la Cuesta"
+},
+{
+"lat": 16.79662,
+"lon": -99.83704,
+"n": "Playa Hermosa"
+},
+{
+"lat": 16.80571,
+"lon": -99.83672,
+"n": "Playa Puerto Marqués"
+},
+{
+"lat": 16.89626,
+"lon": -99.96241,
+"n": "Playa Pie de la Cuesta"
+},
+{
+"lat": 16.84507,
+"lon": -99.9082,
+"n": "Playa Tlacopanocha"
+},
+{
+"lat": 16.85949,
+"lon": -99.87517,
+"n": "Playa Papagayo"
+},
+{
+"lat": 16.83944,
+"lon": -99.90899,
+"n": ""
+},
+{
+"lat": 16.86004,
+"lon": -99.88089,
+"n": "Playa Papagayo"
+},
+{
+"lat": 16.85756,
+"lon": -99.89075,
+"n": "Playa Hornos"
+},
+{
+"lat": 16.85196,
+"lon": -99.90069,
+"n": "Playa Las Hamacas"
+},
+{
+"lat": 16.83075,
+"lon": -99.90465,
+"n": "Playa Caletilla"
+}
+],
+"serv": [
+{
+"t": "bano",
+"n": "BAÑO PUBLICO DEL DIF",
+"lat": 16.80374,
+"lon": -99.83584
+},
+{
+"t": "bano",
+"n": "BAÑO PUBLICO DEL DIF",
+"lat": 16.79722,
+"lon": -99.83667
+},
+{
+"t": "bano",
+"n": "BAÑO PUBLICO DEL DIF",
+"lat": 16.80046,
+"lon": -99.83586
+},
+{
+"t": "bano",
+"n": "BAÑO PUBLICO DIF",
+"lat": 16.85337,
+"lon": -99.90423
+},
+{
+"t": "bano",
+"n": "BAÑO PUBLICO DIF",
+"lat": 16.79927,
+"lon": -99.83612
+},
+{
+"t": "bano",
+"n": "BAÑO Y REGADERAS CLAUDIA",
+"lat": 16.79252,
+"lon": -99.8252
+},
+{
+"t": "bano",
+"n": "BAÑOS",
+"lat": 16.80185,
+"lon": -99.8356
+},
+{
+"t": "bano",
+"n": "BAÑOS CALIFORNIA",
+"lat": 16.85536,
+"lon": -99.90288
+},
+{
+"t": "bano",
+"n": "BAÑOS CANCHA FUTBOL CUAUHTEMOC",
+"lat": 16.86249,
+"lon": -99.88686
+},
+{
+"t": "bano",
+"n": "BAÑOS CENTRO SOCIAL",
+"lat": 16.86023,
+"lon": -99.8905
+},
+{
+"t": "bano",
+"n": "BAÑOS DEL PARQUE INCLUYENTE GOLFITO",
+"lat": 16.85749,
+"lon": -99.89109
+},
+{
+"t": "bano",
+"n": "BAÑOS FOOD COORT",
+"lat": 16.862,
+"lon": -99.88427
+},
+{
+"t": "bano",
+"n": "BAÑOS JUEGOS INFANTILES",
+"lat": 16.85889,
+"lon": -99.89002
+},
+{
+"t": "bano",
+"n": "BAÑOS KARABALI",
+"lat": 16.85739,
+"lon": -99.8915
+},
+{
+"t": "bano",
+"n": "BAÑOS MAGALY",
+"lat": 16.78657,
+"lon": -99.81197
+},
+{
+"t": "bano",
+"n": "BAÑOS PAPAGAYO",
+"lat": 16.85968,
+"lon": -99.88588
+},
+{
+"t": "bano",
+"n": "BAÑOS PAPAGAYO",
+"lat": 16.86266,
+"lon": -99.88647
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICO",
+"lat": 16.87495,
+"lon": -99.86829
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICO DEL MERCADO BICENTENARIO",
+"lat": 16.92799,
+"lon": -99.83375
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICO SIN NOMBRE",
+"lat": 16.8589,
+"lon": -99.87242
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICO SIN NOMBRE",
+"lat": 16.85561,
+"lon": -99.8606
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.89413,
+"lon": -99.82055
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.89999,
+"lon": -99.8363
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.86264,
+"lon": -99.87677
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.86059,
+"lon": -99.90223
+},
+{
+"t": "bano",
+"n": "BAÑOS PÚBLICOS",
+"lat": 16.85676,
+"lon": -99.86797
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85926,
+"lon": -99.87592
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85972,
+"lon": -99.87701
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85499,
+"lon": -99.90327
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85161,
+"lon": -99.90686
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.79745,
+"lon": -99.83646
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.84515,
+"lon": -99.85144
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.8566,
+"lon": -99.90415
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.88151,
+"lon": -99.82137
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.872,
+"lon": -99.90467
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85474,
+"lon": -99.89849
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85692,
+"lon": -99.90397
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.85784,
+"lon": -99.89974
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS",
+"lat": 16.84551,
+"lon": -99.90814
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS 3 HERMANOS",
+"lat": 16.90712,
+"lon": -99.82683
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS ALBERCA",
+"lat": 16.85907,
+"lon": -99.88709
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS BAHIA",
+"lat": 16.85599,
+"lon": -99.90432
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS BELLO NIDO",
+"lat": 16.8857,
+"lon": -99.83669
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS BRISEL",
+"lat": 16.90663,
+"lon": -99.82203
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS CALETILLA",
+"lat": 16.83067,
+"lon": -99.90656
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS CAMPO REAL",
+"lat": 16.85968,
+"lon": -99.90174
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS CANADA",
+"lat": 16.85017,
+"lon": -99.85502
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS CAPUFE",
+"lat": 16.92415,
+"lon": -99.80932
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS COPACABANA",
+"lat": 16.85286,
+"lon": -99.85707
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS D ANA",
+"lat": 16.8774,
+"lon": -99.85689
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DE HOMBRES DEL MERCADO DE SANTA LUCIA",
+"lat": 16.83104,
+"lon": -99.90646
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DE LA COLONIA EMILIANO ZAPATA",
+"lat": 16.90779,
+"lon": -99.83676
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DE LA UNION",
+"lat": 16.83188,
+"lon": -99.90444
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL DIF",
+"lat": 16.87195,
+"lon": -99.90193
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL DIF SINFONIA",
+"lat": 16.84364,
+"lon": -99.91656
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL MERCADO",
+"lat": 16.89532,
+"lon": -99.82877
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL MERCADO DE LA COLONIA EMILIANO ZAPATA",
+"lat": 16.90038,
+"lon": -99.83605
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL MERCADO DE LA DIANA",
+"lat": 16.85863,
+"lon": -99.87108
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL MERCADO HOGAR MODERNO",
+"lat": 16.85868,
+"lon": -99.91212
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DEL MERCADO LA VENTA",
+"lat": 16.90926,
+"lon": -99.80359
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DELEGACION PEDREGOSO",
+"lat": 16.91953,
+"lon": -99.96114
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DENTRO DEL MERCADO ICACOS",
+"lat": 16.84209,
+"lon": -99.84507
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DIF",
+"lat": 16.84935,
+"lon": -99.90882
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DIF",
+"lat": 16.85936,
+"lon": -99.90367
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DIF ACAPULCO",
+"lat": 16.87808,
+"lon": -99.85693
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DIF PLAYA LA ANGOSTA",
+"lat": 16.84214,
+"lon": -99.91442
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DIMAYUGA",
+"lat": 16.85768,
+"lon": -99.90045
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS DOMINGUILLO",
+"lat": 16.85199,
+"lon": -99.90075
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS EL CAMPESINO",
+"lat": 16.86133,
+"lon": -99.90202
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS EL DESCANSO",
+"lat": 16.8616,
+"lon": -99.90186
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS EL HUAMUCHIL",
+"lat": 16.85992,
+"lon": -99.90345
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS EL LIMPIECITO",
+"lat": 16.85958,
+"lon": -99.90123
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS EL ZOCALO",
+"lat": 16.84904,
+"lon": -99.90812
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS ESTEFANY YAMILET",
+"lat": 16.86104,
+"lon": -99.90353
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS GASOLINERA RENACIMIENTO",
+"lat": 16.89759,
+"lon": -99.8308
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS INTERIOR MERCADO SABANA",
+"lat": 16.8813,
+"lon": -99.82077
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS LA BOCANA",
+"lat": 16.85529,
+"lon": -99.89698
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS LA DOÑA",
+"lat": 16.85495,
+"lon": -99.90382
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS MALECON",
+"lat": 16.84768,
+"lon": -99.90789
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS MERCADO 12 DE ENERO",
+"lat": 16.88243,
+"lon": -99.94849
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS PARQUE EMILIANO ZAPATA",
+"lat": 16.90186,
+"lon": -99.8366
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS ROCIO SOLEDAD",
+"lat": 16.83142,
+"lon": -99.9051
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SAN JUDITAS",
+"lat": 16.86039,
+"lon": -99.90164
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SANTISIMA TRINIDAD",
+"lat": 16.83108,
+"lon": -99.90618
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.90548,
+"lon": -99.84619
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.90838,
+"lon": -99.82625
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.88371,
+"lon": -99.85501
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.8541,
+"lon": -99.81694
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.86387,
+"lon": -99.89666
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.84578,
+"lon": -99.85175
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.88149,
+"lon": -99.8211
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.87563,
+"lon": -99.90122
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.85352,
+"lon": -99.80441
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.85515,
+"lon": -99.85978
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.88203,
+"lon": -99.82088
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.89889,
+"lon": -99.83169
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.85493,
+"lon": -99.81666
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.86739,
+"lon": -99.9208
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.8608,
+"lon": -99.90403
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.88713,
+"lon": -99.83889
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.79584,
+"lon": -99.83768
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.90849,
+"lon": -99.8286
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.89236,
+"lon": -99.84434
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.83062,
+"lon": -99.77918
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.86113,
+"lon": -99.80831
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.86181,
+"lon": -99.87696
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.87851,
+"lon": -99.85666
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.8312,
+"lon": -99.77887
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.86403,
+"lon": -99.88161
+},
+{
+"t": "bano",
+"n": "BAÑOS PUBLICOS SKATE PARK",
+"lat": 16.86106,
+"lon": -99.88976
+},
+{
+"t": "bano",
+"n": "BAÑOS SNAK PAROTA",
+"lat": 16.86255,
+"lon": -99.88435
+},
+{
+"t": "bano",
+"n": "BAÑOS Y ARTICULOS DE PLAYA FARIT",
+"lat": 16.85757,
+"lon": -99.89083
+},
+{
+"t": "bano",
+"n": "BAÑOS Y REGADERAS DE CALETA",
+"lat": 16.8318,
+"lon": -99.90264
+},
+{
+"t": "bano",
+"n": "BAÑOS Y REGADERAS MERCADO LIC MIGUEL ALEMAN",
+"lat": 16.80406,
+"lon": -99.83385
+},
+{
+"t": "bano",
+"n": "BAÑOS Y SANITARIOS EL VERGEL",
+"lat": 16.85969,
+"lon": -99.90291
+},
+{
+"t": "bano",
+"n": "BAÑOS Y WC DEL CAMPESINO",
+"lat": 16.861,
+"lon": -99.90113
+},
+{
+"t": "parking",
+"n": "ELI PARK ACAPULCO",
+"lat": 16.77296,
+"lon": -99.77584
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO",
+"lat": 16.85591,
+"lon": -99.90441
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO ACA NAUTICA",
+"lat": 16.83248,
+"lon": -99.90337
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO BUGANBILIAS",
+"lat": 16.86037,
+"lon": -99.87462
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO CARITO",
+"lat": 16.80373,
+"lon": -99.83524
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO DE MAJAHUA",
+"lat": 16.79609,
+"lon": -99.83743
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO DEL RESTAURAN LAS GAVIOTAS",
+"lat": 16.74568,
+"lon": -99.76046
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO EL ABUELO",
+"lat": 16.85075,
+"lon": -99.90657
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO EL CAMPESINO",
+"lat": 16.86199,
+"lon": -99.90155
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO EL MORRO",
+"lat": 16.85764,
+"lon": -99.86856
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO ESTRELLA",
+"lat": 16.84712,
+"lon": -99.90836
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO FER",
+"lat": 16.79691,
+"lon": -99.83506
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO HORNITOS",
+"lat": 16.8498,
+"lon": -99.90512
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO IDEAL",
+"lat": 16.87189,
+"lon": -99.88924
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO LA GUERA",
+"lat": 16.79735,
+"lon": -99.83561
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO LA QUEBRADA",
+"lat": 16.84752,
+"lon": -99.91214
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO MIRAVELA",
+"lat": 16.857,
+"lon": -99.89953
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PARAISO",
+"lat": 16.89447,
+"lon": -99.84118
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PASTEP",
+"lat": 16.84728,
+"lon": -99.90911
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PLAZA MARBELLA",
+"lat": 16.8589,
+"lon": -99.87242
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO POSADA",
+"lat": 16.85012,
+"lon": -99.90768
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO",
+"lat": 16.85649,
+"lon": -99.89533
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO",
+"lat": 16.80014,
+"lon": -99.83576
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO",
+"lat": 16.79948,
+"lon": -99.83592
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO",
+"lat": 16.85543,
+"lon": -99.90079
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO",
+"lat": 16.85431,
+"lon": -99.90338
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO CAMPESINO",
+"lat": 16.86098,
+"lon": -99.90117
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO CASGAR",
+"lat": 16.85006,
+"lon": -99.90679
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO DEL MERCADO CENTRAL",
+"lat": 16.85936,
+"lon": -99.90367
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO LA PENSION",
+"lat": 16.90578,
+"lon": -99.82528
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO LA SEIBA",
+"lat": 16.80411,
+"lon": -99.83332
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO MANUEL ACUÑA",
+"lat": 16.85936,
+"lon": -99.89973
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO PLAZA ALVAREZ",
+"lat": 16.8476,
+"lon": -99.90845
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO PLAZA MARINA CALETA",
+"lat": 16.83153,
+"lon": -99.90539
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO SAN CARLOS",
+"lat": 16.84828,
+"lon": -99.90857
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO SIN NOMBRE",
+"lat": 16.87266,
+"lon": -99.86859
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO SIN NOMBRE",
+"lat": 16.83258,
+"lon": -99.90296
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO PUBLICO SIN NOMBRE",
+"lat": 16.8603,
+"lon": -99.8716
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO SIN NOMBRE",
+"lat": 16.84815,
+"lon": -99.90907
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO SIN NOMBRE",
+"lat": 16.85653,
+"lon": -99.90519
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO SIN NOMBRE",
+"lat": 16.87321,
+"lon": -99.89162
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO SIN NOMBRE",
+"lat": 16.84757,
+"lon": -99.85032
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO SUN BEACH CLUB",
+"lat": 16.74422,
+"lon": -99.7582
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO XOCHILT",
+"lat": 16.79714,
+"lon": -99.83536
+},
+{
+"t": "bano",
+"n": "ESTACIONAMIENTO Y BAÑOS PUBLICOS PLAYA CALETA",
+"lat": 16.83158,
+"lon": -99.90241
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO Y BODEGA DEL RESTAURANTE EL COMPADRE NOILO",
+"lat": 16.74535,
+"lon": -99.75998
+},
+{
+"t": "parking",
+"n": "ESTACIONAMIENTO Y PENSION DE AUTOS EL PARADERO",
+"lat": 16.90435,
+"lon": -99.82646
+},
+{
+"t": "bano",
+"n": "LA PIRAMIDE BAÑOS PUBLICOS",
+"lat": 16.84899,
+"lon": -99.85428
+},
+{
+"t": "bano",
+"n": "MISCELANEA Y BAÑOS PUBLICOS LA COSTA",
+"lat": 16.85378,
+"lon": -99.90492
+},
+{
+"t": "bano",
+"n": "REGADERAS Y BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.80003,
+"lon": -99.83578
+},
+{
+"t": "bano",
+"n": "RENTA DE BAÑOS SIN NOMBRE",
+"lat": 16.83033,
+"lon": -99.77847
+},
+{
+"t": "bano",
+"n": "SANITARIO PUBLICOS SIN NOMBRE",
+"lat": 16.88715,
+"lon": -99.83949
+},
+{
+"t": "bano",
+"n": "SANITARIOS NO 11 BELLA VISTA",
+"lat": 16.86331,
+"lon": -99.90782
+},
+{
+"t": "bano",
+"n": "SANITARIOS PUBLICOS",
+"lat": 16.85486,
+"lon": -99.81636
+},
+{
+"t": "bano",
+"n": "SANITARIOS PUBLICOS",
+"lat": 16.87662,
+"lon": -99.87366
+},
+{
+"t": "bano",
+"n": "SANITARIOS PUBLICOS",
+"lat": 16.85479,
+"lon": -99.91114
+},
+{
+"t": "bano",
+"n": "SANITARIOS PUBLICOS DIAMANTE",
+"lat": 16.85792,
+"lon": -99.90171
+},
+{
+"t": "bano",
+"n": "SANITARIOS PUBLICOS PREMIER",
+"lat": 16.85836,
+"lon": -99.90172
+},
+{
+"t": "bano",
+"n": "SANITARIOS SIN NOMBRE",
+"lat": 16.90077,
+"lon": -99.83616
+},
+{
+"t": "bano",
+"n": "SERVICIOS BAÑOS PUBLICOS SIN NOMBRE",
+"lat": 16.88124,
+"lon": -99.82009
+},
+{
+"t": "bano",
+"n": "WC. SANITARIOS PUBLCOS",
+"lat": 16.88946,
+"lon": -99.82559
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.89347,
+"lon": -99.82421
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.80208,
+"lon": -99.83558
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.76716,
+"lon": -99.78702
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.76749,
+"lon": -99.78703
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.77189,
+"lon": -99.77629
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.84504,
+"lon": -99.90774
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.83119,
+"lon": -99.90722
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.78086,
+"lon": -99.79367
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.78083,
+"lon": -99.79304
+},
+{
+"t": "bano",
+"n": "",
+"lat": 16.783,
+"lon": -99.79173
+}
+]
+}

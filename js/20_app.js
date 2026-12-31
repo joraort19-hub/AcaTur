@@ -1,21 +1,23 @@
 // Estado, navegación y acciones.
 (() => {
   const { U, E, V, Datos, Vivo, Guia, Mapa, Actualiza, $ } = AT, { esc, i } = E, t = (k, v) => esc(AT.t(k, v)), html = document.documentElement;
-  const app = AT.app = { charla: [], guardados: new Set(), pos: null, tema: 'auto', ia: true, vista: 'ahora' };
+  const app = AT.app = { charla: [], guardados: new Set(), pos: null, tema: 'auto', ia: true, vista: 'ahora', sellos: {}, verif: [], sub: '' };
   app.cerca = () => U.enAcapulco(app.pos) && app.pos !== 'no'; app.origen = () => app.cerca() ? app.pos : U.ZOCALO; app.lugar = id => app.datos.lugares.find(l => l.id === id);
   app.instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  const VISTAS = ['ahora', 'mapa', 'guia', 'crucero', 'util'];
-  const barra = () => { const r = navigator.onLine; $('#barra').innerHTML = `<a class="marca" href="#ahora">AcaTur<small class="${r ? '' : 'no'}">${t(r ? 'con_senal' : 'sin_senal')}</small></a><button class="b" data-a="idiomas" aria-label="${t('idioma')}">${i('idioma')}${AT.idioma.toUpperCase()}</button><button class="b sos" data-a="sos">${i('tel')}${t('ayuda')}</button>`; $('#menu').innerHTML = VISTAS.map(v => `<a href="#${v}" ${v === app.vista ? 'aria-current="page"' : ''}>${i(v)}<span>${t(v)}</span></a>`).join(''); $('#menu').setAttribute('aria-label', 'AcaTur'); };
+  const VISTAS = ['ahora', 'mapa', 'guia', 'crucero', 'util', 'paseos'], MENU = ['ahora', 'mapa', 'guia', 'paseos', 'util'], Mas = AT.Mas;
+  const barra = () => { const r = navigator.onLine; $('#barra').innerHTML = `<a class="marca" href="#ahora">AcaTur<small class="${r ? '' : 'no'}">${t(r ? 'con_senal' : 'sin_senal')}</small></a><button class="b" data-a="idiomas" aria-label="${t('idioma')}">${i('idioma')}${AT.idioma.toUpperCase()}</button><button class="b sos" data-a="sos">${i('tel')}${t('ayuda')}</button>`; $('#menu').innerHTML = MENU.map(v => `<a href="#${v}" ${v === (app.vista === 'crucero' ? 'paseos' : app.vista) ? 'aria-current="page"' : ''}>${i(v)}<span>${t(v)}</span></a>`).join(''); $('#menu').setAttribute('aria-label', 'AcaTur'); };
   const pintar = (foco) => {
     if (app.vista !== 'mapa' || !$('#mapa')) Mapa.cerrar(); const v = $('#vista'); v.innerHTML = V[app.vista](); barra();
-    if (app.vista === 'mapa') { Mapa.abrir($('#lienzo'), foco); app.modoLista(false); } if (app.vista === 'guia') scrollTo(0, 1e6); if (app.vista === 'util') convierte();
+    if (app.vista === 'mapa') { Mapa.abrir($('#lienzo'), foco); app.modoLista(false); Mas.panel(); } if (app.vista === 'guia') scrollTo(0, 1e6); if (app.vista === 'util') convierte();
   };
   app.pintar = pintar;
   const ruta = () => {
     const h = decodeURIComponent(location.hash.slice(1)); let foco;
     if (h.startsWith('lugar-')) { const l = app.lugar(h.slice(6)); app.vista = 'ahora'; pintar(); if (l) app.ficha(l.id); return; }
     if (h.startsWith('mapa-')) { foco = app.lugar(h.slice(5)); app.vista = 'mapa'; if (foco) { Mapa.q = ''; Mapa.sub = ''; Mapa.cat = foco.top ? 'todos' : foco.cat; } }
-    else if (h.startsWith('util-')) { app.vista = 'util'; app.abierto = h.slice(5); } else app.vista = VISTAS.includes(h) ? h : 'ahora';
+    else if (h.startsWith('paseos')) { app.vista = 'paseos'; app.sub = h.slice(7); if (app.sub === 'frente' && !app.cerca()) app.ubicar(true).then(() => app.sub === 'frente' && app.vista === 'paseos' && app.cerca() && pintar()); } else if (h === 'verificar') { app.vista = 'paseos'; app.sub = 'verificar'; }
+    else if (h.startsWith('seguir-')) { app.vista = 'ahora'; pintar(); Mas.seguir(h.slice(7)); return; }
+    else if (h.startsWith('util-')) { app.vista = 'util'; app.abierto = h.slice(5); } else { app.vista = VISTAS.includes(h) ? h : 'ahora'; app.abierto = ''; }
     E.cerrar(); pintar(foco); if (app.vista === 'util' && app.abierto) $('#util-' + CSS.escape(app.abierto))?.scrollIntoView({ block: 'start' }); else if (app.vista !== 'guia') scrollTo(0, 0);
   };
   const hueco = () => { const l = $('#listado'), s = $('.sobre'); if (l && s) l.style.paddingTop = s.offsetHeight + 12 + 'px'; }; addEventListener('resize', hueco); // la lista empieza justo debajo de los filtros
@@ -26,7 +28,7 @@
   // Ubicación
   let vigila; app.ubicar = (callado) => new Promise(ok => {
     if (!navigator.geolocation) { app.pos = 'no'; if (!callado) E.aviso(AT.t('ubi_no')); return ok(); } let uno;
-    const pon = p => { app.pos = { lat: p.coords.latitude, lon: p.coords.longitude }; Mapa.ubicar(!uno && !callado); if (!uno) { uno = 1; Datos.guardar('ubica', true); if (!callado && !app.cerca()) E.aviso(AT.t('ubi_lejos')); ok(); } };
+    const pon = p => { app.pos = { lat: p.coords.latitude, lon: p.coords.longitude, pre: p.coords.accuracy }; Mas.au.cerca(); Mapa.ubicar(!uno && !callado); if (!uno) { uno = 1; Datos.guardar('ubica', true); if (!callado && !app.cerca()) E.aviso(AT.t('ubi_lejos')); ok(); } };
     if (vigila != null) navigator.geolocation.clearWatch(vigila); vigila = navigator.geolocation.watchPosition(pon, () => { if (!uno) { uno = 1; if (!app.cerca()) app.pos = 'no'; if (!callado) E.aviso(AT.t('ubi_no')); ok(); } }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 });
   });
   // Guía
@@ -60,6 +62,7 @@
   const marca = () => navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ q: 'marca', serie: app.datos.serie, titulo: 'AcaTur', cuerpo: AT.t('act_hay') })).catch(() => { });
   const guardaPlan = p => { app.plan = p; Datos.guardar('plan', p); };
   const X = {
+    ...Mas.X, acc: () => { Mapa.acc = !Mapa.acc; $('[data-a=acc]').setAttribute('aria-pressed', Mapa.acc); filtro(true); },
     cerrar: E.cerrar, sos: () => { E.hoja(AT.t('sos_titulo'), V.sos()); }, idiomas, revisar: () => app.revisar(true), 'act-si': actualizar, mirador: () => AT.Mirador.abrir(),
     'act-no': () => { Datos.guardar('luego', { clave: hallado.clave, h: Date.now() }); E.cerrar(); }, ficha: b => app.ficha(b.dataset.id), rutas: b => { const l = app.lugar(b.dataset.id); E.hoja(U.nombre(l, AT.idioma), V.rutas(l), E.ic(l.cat)); },
     'en-mapa': b => { E.cerrar(); const h = '#mapa-' + b.dataset.id; if (location.hash === h) ruta(); else location.hash = h; }, 'pon-idioma': async b => { await ponIdioma(b.dataset.v); E.cerrar(); pintar(); },
@@ -80,23 +83,27 @@
   addEventListener('click', e => { const a = e.target.closest('a[href*="google.com/maps/search"]'); if (a && !navigator.onLine) { e.preventDefault(); E.aviso(AT.t('google_red')); } });
   addEventListener('submit', e => {
     e.preventDefault(); const f = e.target.dataset.f; if (f === 'guia') { const v = $('#di').value; $('#di').value = ''; app.preguntar(v); }
+    if (f === 'viaje') { Mas.viaje(); scrollTo(0, 420); } if (['medica', 'opinion', 'negocio'].includes(f)) Mas[f]();
     if (f === 'crucero') { const c = leeCrucero(), fecha = c.dia, B = c.barco.split('|'), barco = B[0] === fecha ? B[1] : ''; const desde = U.aMin(c.desde), limite = U.aMin(c.limite); guardaPlan({ fecha, barco, desde, limite, r: AT.planear({ lugares: app.datos.lugares, desde, limite, taxi: c.taxi, gusto: c.gusto, dia: U.diaLocal(U.instante(fecha, 720)) }) }); pintar(); scrollTo(0, 0); }
   });
-  let q; addEventListener('input', e => { if (e.target.id === 'q') { Mapa.q = e.target.value; clearTimeout(q); q = setTimeout(() => filtro(true), 220); } if (['monto', 'mon'].includes(e.target.id)) convierte(); });
+  let q; addEventListener('input', e => { if (e.target.id === 'q') { Mapa.q = e.target.value; clearTimeout(q); q = setTimeout(() => { filtro(true); clearTimeout(app.tUso); const v = Mapa.q; app.tUso = setTimeout(() => Mas.uso(v, Mapa.filtrar().length), 2500); }, 220); } if (e.target.id === 'me-q') $('#me-l').innerHTML = Mas.menu(e.target.value); if (e.target.matches('[data-compara]')) e.target.parentNode.style.setProperty('--x', e.target.value + '%'); if (['monto', 'mon'].includes(e.target.id)) convierte(); });
   addEventListener('change', async e => {
-    const k = e.target.id, v = e.target.value; if (k === 'idioma') { app.abierto = 'ajustes'; await ponIdioma(v); pintar(); } if (k === 'tema') { ponTema(v); Datos.guardar('tema', v); } if (k === 'ia') { app.ia = e.target.checked; Datos.guardar('ia', app.ia); }
+    const k = e.target.id, v = e.target.value; if (k === 'idioma') { app.abierto = 'ajustes'; await ponIdioma(v); pintar(); } if (k === 'tema') { ponTema(v); Datos.guardar('tema', v); } if (e.target.dataset.foto) { Mas.foto(e.target); return; } if (k === 'rt-facil') { app.facil = e.target.checked; Datos.guardar('facil', app.facil); X.trazar(app.ruta.b, app.facil); } if (k === 'au-auto') { app.autoAudio = e.target.checked; Datos.guardar('autoAudio', app.autoAudio); if (app.autoAudio && !app.cerca()) app.ubicar(); } if (k === 'stats') { app.stats = e.target.checked; Datos.guardar('stats', app.stats); }
+    if (k === 'ia') { app.ia = e.target.checked; Datos.guardar('ia', app.ia); }
     if (k === 'barco' && v) { const [d, , a, b] = v.split('|'); $('#dia').value = d; $('#desde').value = U.hora(U.aMin(a) + 60); $('#limite').value = U.hora(U.aMin(b) - 60); }
   });
   addEventListener('hashchange', ruta);
-  const red = async () => { barra(); if (navigator.onLine) { if (await Vivo.refrescar() && ['ahora', 'util'].includes(app.vista) && !$('#hoja').open) refresca(); app.revisar(); } };
+  const red = async () => { barra(); if (navigator.onLine) { if (await Vivo.refrescar() && ['ahora', 'util'].includes(app.vista) && !$('#hoja').open) refresca(); app.revisar(); Mas.vacia(); } };
   const refresca = () => { if (app.vista === 'util') app.abierto = [...document.querySelectorAll('#vista details[open]')].pop()?.id.slice(5); const y = scrollY; if (document.activeElement?.matches('input,select')) return; pintar(); scrollTo(0, y); };
   addEventListener('online', red); addEventListener('offline', barra); let vista = Date.now(); addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - vista > 6e5) { vista = Date.now(); if (app.vista === 'ahora' && !$('#hoja').open) refresca(); red(); } });
+  setInterval(Mas.minuto, 30000);
   let avisado; setInterval(() => { const p = app.plan; if (!p) return; const { m, txt } = V.falta(p), r = $('#reloj'); if (r) { r.querySelector('b').textContent = txt; if (m <= 60 !== r.classList.contains('pronto')) pintar(); } for (const k of [60, 30, 15]) if (m === k && avisado !== k) { avisado = k; E.vibra([300, 120, 300]); E.aviso(AT.t('cr_vuelve')); } }, 15000);
   // Arranque
   (async () => {
     const guardado = await Datos.leer('idioma'), nav = (navigator.languages || []).map(l => l.slice(0, 2)).find(l => AT.IDIOMAS[l]); AT.idioma = guardado || nav || 'es'; html.lang = AT.idioma === 'zh' ? 'zh-Hans' : AT.idioma; app.tema = await Datos.leer('tema') || 'auto'; ponTema(app.tema);
     try { app.datos = await Datos.cargar(); } catch (e) { console.error(e); $('#vista').innerHTML = `<section><h1>AcaTur</h1><p>${t('error')}</p><p style="margin-top:14px"><a class="b sos" href="tel:911">911</a></p></section>`; return; }
     app.guardados = new Set(await Datos.leer('guardados') || []); app.ia = await Datos.leer('ia') !== false; app.plan = await Datos.leer('plan') || null; if (app.plan && U.instante(app.plan.fecha, app.plan.limite) < Date.now() - 432e5) app.plan = null;
+    for (const [k, v] of [['sellos', {}], ['verif', []], ['viaje', null], ['medica', null], ['famCada', 0], ['facil', false], ['autoAudio', false], ['stats', false]]) app[k] = await Datos.leer(k) || v;
     await Vivo.iniciar(); saluda(); ruta(); if (!guardado) { const h = idiomas(); h.addEventListener('close', () => Datos.guardar('idioma', AT.idioma), { once: true }); }
     if (await Datos.leer('recien')) { Datos.guardar('recien', 0); E.aviso(AT.t('act_lista')); }
     if (await Datos.leer('ubica')) app.ubicar(true).then(() => { if (app.vista === 'ahora' && !$('#hoja').open) refresca(); });

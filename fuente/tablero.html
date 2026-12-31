@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>AcaTur: tablero de Turismo</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' __ASISTENTE__; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="iconos/icono-192.png"><link rel="stylesheet" href="css/app.css">
+<style>main{max-width:1080px}.rejilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 36px}.barraH{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:8px 0;border-bottom:1px solid var(--linea)}.barraH i{grid-column:1/-1;height:7px;border-radius:4px;background:var(--ciruela);width:var(--w)}.cifra{font:700 46px/1 Gabarito,system-ui}header.t{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--linea)}header.t b{font:800 23px/1 Gabarito,system-ui;color:var(--ciruela);margin-right:auto}</style>
+</head>
+<body><header class="t"><b>AcaTur, tablero</b><button class="b" id="salir" hidden>Salir</button></header><main id="t"></main><div id="aviso" role="status" aria-live="polite"></div>
+<script defer src="js/00_config.js"></script><script defer src="tablero/tablero.js"></script></body>
+</html>

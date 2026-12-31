@@ -1,0 +1,14 @@
+# Cloudflare Workers. Pasos en docs/OPERACION.md, «Encender el servidor».
+name = "acatur"
+main = "servidor.mjs"
+compatibility_date = "2026-10-01"
+compatibility_flags = ["nodejs_compat"]
+[vars]
+ORIGENES = "https://joraort19-hub.github.io"
+DATOS_URL = "https://joraort19-hub.github.io/AcaTur/datos/"
+TOPE_DIARIO = "2000"
+TOPE_FOTOS = "400"
+[[d1_databases]]
+binding = "DB"
+database_name = "acatur"
+database_id = "PON_AQUI_EL_ID_QUE_DA_EL_PASO_2"
