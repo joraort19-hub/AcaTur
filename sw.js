@@ -29,7 +29,7 @@ addEventListener('fetch', e => {
   const u = new URL(e.request.url); if (e.request.method !== 'GET' || u.origin !== location.origin || !u.href.startsWith(registration.scope) || u.searchParams.has('revisar')) return;
   e.respondWith((async () => {
     u.search = u.hash = ''; const datos = u.href.startsWith(clave('datos/')), a = await lee('activa'), c = datos ? CD : a && nombre(a);
-    const r = c && await (await caches.open(c)).match(e.request.mode === 'navigate' ? clave('index.html') : u.href); return r || fetch(e.request);
+    const r = c && await (await caches.open(c)).match(u.href === registration.scope ? clave('index.html') : u.href); return r || fetch(e.request);
   })());
 });
 addEventListener('periodicsync', e => { if (e.tag === 'revisar') e.waitUntil((async () => {
