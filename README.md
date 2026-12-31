@@ -1,0 +1,36 @@
+# AcaTur
+
+Guía turística de Acapulco que funciona sin conexión, en español, inglés, francés, italiano y chino. Se instala desde el navegador en teléfono, tableta o PC.
+
+**Abrir:** https://joraort19-hub.github.io/AcaTur/
+
+## Qué hace
+- **Ahora:** clima, mar, UV, lugares cercanos y avisos de sismo y ciclón.
+- **Mapa:** calles de Acapulco dentro de la app. No necesita señal.
+- **Mirador:** apunta el teléfono y cada lugar aparece en su dirección real (brújula y cámara).
+- **Guía:** contesta por texto o voz con la base local; con servidor, también con un modelo de lenguaje.
+- **Crucero:** recorrido desde la Terminal Marítima con cuenta regresiva y alarma de calendario.
+- **Útil:** frases, tipo de cambio, cámaras públicas, consejos, consulados y ajustes.
+- **Emergencia:** 911, teléfonos de ayuda y tu ubicación, siempre a un toque.
+
+## Carpetas
+| Ruta | Contenido |
+|---|---|
+| raíz | La app ya construida (lo que publica GitHub Pages). No se edita a mano. |
+| `fuente/` | Código, fichas, constructor y pruebas |
+| `servidor/` | Asistente con modelo de lenguaje (opcional) |
+| `docs/` | Diseño, plan y guía de operación |
+
+## Construir y probar
+```
+python3 fuente/datos/armar.py 1        # arma datos.json (el número es la serie)
+python3 fuente/construir.py            # firma y construye en la raíz
+node --test fuente/pruebas/motores.test.mjs
+python3 fuente/pruebas/bateria.py      # necesita Chrome y playwright
+```
+Firmar necesita la llave privada en `fuente/llaves/privada.json` o en la variable `ACATUR_LLAVE_PRIVADA`. **Nunca se sube al repositorio.**
+
+Cómo actualizar datos, usar un repositorio privado y encender el modelo de lenguaje: [`docs/OPERACION.md`](docs/OPERACION.md).
+
+## Créditos
+Mapa y servicios: © colaboradores de OpenStreetMap (ODbL), recorte de Protomaps del 30 de diciembre de 2026. Bibliotecas: MapLibre GL, PMTiles, Protomaps Basemaps (BSD-3). Letras: Gabarito, Instrument Sans y Noto Sans (OFL). Clima y mar: Open-Meteo. Sismos: USGS. Ciclones: GDACS. Tipo de cambio: Frankfurter.

@@ -1,0 +1,5 @@
+ANTHROPIC_API_KEY=
+ORIGENES=https://joraort19-hub.github.io
+DATOS_URL=https://joraort19-hub.github.io/AcaTur/datos/
+TOPE_DIARIO=2000
+# TRAS_PROXY=1 si hay un proxy inverso (nginx, Caddy) delante

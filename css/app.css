@@ -1,0 +1,131 @@
+@font-face{font-family:Gabarito;src:url(../letras/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Instrument;src:url(../letras/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{color-scheme:light;--papel:#fff5e4;--hoja:#fffbf3;--tinta:#2e2340;--tinta2:#675977;--ciruela:#5c4a72;--sobre:#fff;--vino:#a3586d;--ambar:#f3b05a;--coral:#f46a4e;--linea:#ecdcc3;--suave:#f9e6cb;--sos:#c02a2f;--mar:#17677f;--abajo:calc(64px + env(safe-area-inset-bottom))}
+:root[data-tema=oscuro]{color-scheme:dark;--papel:#1d1629;--hoja:#2a2039;--tinta:#fbf0e0;--tinta2:#c3b5d1;--ciruela:#b7a0d6;--sobre:#1d1629;--vino:#e79bb0;--linea:#45375c;--suave:#382b4d;--sos:#d23a3f;--mar:#8fd0e2}
+*{box-sizing:border-box;min-width:0}
+html{scrollbar-gutter:stable;scroll-padding-top:74px}[hidden]{display:none!important}
+body{margin:0;background:var(--papel);color:var(--tinta);font:16px/1.5 Instrument,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Gabarito,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.12;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:30px}h2{font-size:23px}h3{font-size:17.5px;font-weight:600}
+p{margin:0;max-width:66ch}a{color:var(--vino)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}#vista:focus{outline:0}
+.chico{font-size:14px;color:var(--tinta2)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:8px 18px;border-radius:12px;border:1.5px solid var(--linea);background:var(--hoja);font-weight:600;text-decoration:none;color:var(--tinta);text-align:center}
+.b.uno{background:var(--ciruela);border-color:var(--ciruela);color:var(--sobre)}
+.b.sos{background:var(--sos);border-color:var(--sos);color:#fff}
+.b[aria-pressed=true]{background:var(--suave);border-color:var(--ambar)}
+.b:disabled{opacity:.6}
+.fila{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+/* barra */
+#barra{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:8px;padding:calc(8px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));background:var(--papel);border-bottom:1px solid var(--linea)}
+#barra .marca{font:800 23px/1 Gabarito,system-ui;color:var(--ciruela);margin-right:auto;text-decoration:none;display:flex;flex-direction:column;gap:3px}
+#barra .marca small{font:500 12.5px/1 Instrument,"PingFang SC","Noto Sans SC",system-ui,sans-serif;color:var(--tinta2);display:flex;align-items:center;gap:5px}
+#barra .marca small::before{content:"";width:8px;height:8px;border-radius:50%;background:#2f9a63}
+#barra .marca small.no::before{background:var(--ambar)}
+#barra .b{min-height:44px;padding:6px 13px}
+/* menú */
+#menu{position:fixed;z-index:20;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,1fr);background:var(--hoja);border-top:1px solid var(--linea);padding:5px max(4px,env(safe-area-inset-left)) calc(5px + env(safe-area-inset-bottom))}
+#menu a{display:grid;justify-items:center;gap:2px;padding:4px 2px;font-size:13px;font-weight:600;color:var(--tinta2);text-decoration:none;min-height:53px;align-content:center;border-radius:12px;white-space:nowrap}
+#menu a[aria-current]{color:var(--ciruela);background:var(--suave)}
+main{padding-bottom:calc(var(--abajo) + 26px);max-width:1180px;margin:auto}
+section{padding:26px 16px 0}section>h2{margin-bottom:12px}
+.cabeza{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:12px}.cabeza h2{margin:0}
+/* cielo */
+#cielo{position:relative;height:clamp(330px,50vh,440px);overflow:hidden;color:#fff;padding:0}
+#cielo svg.esc{position:absolute;inset:0;width:100%;height:100%}
+#cielo .txt{position:absolute;inset:0;padding:20px 18px;display:flex;flex-direction:column;text-shadow:0 1px 10px rgb(30 15 50/.55)}
+#cielo h1{font-size:clamp(28px,7.6vw,46px);max-width:13ch}
+#cielo .temp{font:700 clamp(58px,17vw,92px)/.95 Gabarito,system-ui;margin-top:10px}
+#cielo .temp+p{font-weight:600;font-size:18px}
+#cielo .pie{margin-top:auto;font-size:15px;font-weight:600}
+.medidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--mar);color:#fff;padding:12px 10px}
+:root[data-tema=oscuro] .medidas{background:#123f50}
+.medidas div{text-align:center;padding:0 3px}.medidas b{display:block;font:700 22px/1.15 Gabarito,system-ui}.medidas span{font-size:13px;line-height:1.2;display:block}
+.nota{padding:10px 16px 0;font-size:14px;color:var(--tinta2)}
+.alerta{margin:16px 16px 0;padding:14px 16px;border-radius:14px;background:var(--sos);color:#fff;display:grid;gap:6px}.alerta p{font-size:15px}
+.pide{margin:16px 16px 0;padding:14px 16px;border-radius:14px;background:var(--suave);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+/* lugares */
+.lugares{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:0 28px}
+.lugares button{width:100%;display:flex;gap:13px;align-items:center;text-align:left;background:none;border:0;border-bottom:1px solid var(--linea);padding:11px 0;min-height:66px}
+.lugares button>span:last-child{flex:1}.lugares b{display:block;font:600 17px/1.25 Gabarito,"PingFang SC","Noto Sans SC",system-ui,sans-serif}
+.ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;flex:none}
+/* mapa */
+#mapa{position:relative;height:calc(100dvh - var(--abajo) - 62px - env(safe-area-inset-top))}
+main:has(#mapa){padding-bottom:0;max-width:none}
+#lienzo{position:absolute;inset:0;background:var(--suave)}
+.sobre{position:absolute;z-index:3;top:0;left:0;right:0;padding:10px 12px 0;display:grid;gap:8px;pointer-events:none}.sobre>*{pointer-events:auto}
+.busca{display:flex;align-items:center;gap:8px;background:var(--hoja);border:1.5px solid var(--linea);border-radius:14px;padding:0 6px 0 13px;min-height:48px;max-width:520px;box-shadow:0 2px 10px rgb(46 35 64/.14)}
+.busca input{flex:1;border:0;background:none;min-height:46px;outline-offset:-2px;font-size:16px}
+.busca button{border:0;background:none;width:44px;height:44px;display:grid;place-items:center}
+.chips{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:1px 12px 6px 1px;margin-right:-12px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:0 13px;border-radius:22px;border:1.5px solid var(--linea);background:var(--hoja);font-weight:600;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ciruela);border-color:var(--ciruela);color:var(--sobre)}
+.chips svg.i{width:18px;height:18px}
+.mandos{position:absolute;z-index:3;right:12px;bottom:34px;display:grid;gap:9px;justify-items:end}
+.mandos .b{box-shadow:0 2px 10px rgb(46 35 64/.18)}
+#listado{position:absolute;z-index:2;inset:0;overflow-y:auto;background:var(--papel);padding:122px 16px 90px}
+.maplibregl-ctrl-attrib{font-size:11px}.maplibregl-ctrl-bottom-left{max-width:78%}
+.yo{width:20px;height:20px;border-radius:50%;background:#1e7bd6;border:3px solid #fff;box-shadow:0 0 0 7px rgb(30 123 214/.25)}
+/* guía */
+#charla{padding:16px;display:grid;gap:14px;max-width:760px;margin:auto;padding-bottom:96px}
+.yo-dije{justify-self:end;background:var(--ciruela);color:var(--sobre);padding:10px 15px;border-radius:18px 18px 4px 18px;max-width:86%;overflow-wrap:anywhere}
+.resp{display:grid;gap:10px;justify-items:start}.resp>p{font-size:17px;overflow-wrap:anywhere;white-space:pre-line}.resp .lugares{width:100%;grid-template-columns:1fr}
+.resp .b{font-size:15px}
+#pie{position:fixed;z-index:10;bottom:var(--abajo);left:0;right:0;background:var(--papel);border-top:1px solid var(--linea);padding:9px 12px}
+#pie form{display:flex;gap:8px;max-width:736px;margin:auto}
+#pie input{flex:1;min-height:48px;border-radius:14px;border:1.5px solid var(--linea);background:var(--hoja);padding:0 14px;font-size:16px}
+#pie .b{padding:0;width:48px;flex:none}#pie .b.oye{background:var(--coral);border-color:var(--coral);color:#2e2340}
+/* crucero */
+.campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:620px}.campos .todo{grid-column:1/-1}
+label.c{display:grid;gap:5px;font-weight:600;font-size:15px}
+.c input,.c select,select.s,input.s{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--linea);background:var(--hoja);padding:0 12px;font-size:16px;font-weight:500}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:15px;padding:0 0 6px}
+.reloj{background:var(--ciruela);color:var(--sobre);padding:24px 18px}.reloj.pronto{background:var(--sos);color:#fff}.reloj b{display:block;font:800 clamp(50px,16vw,84px)/1 Gabarito,system-ui;font-variant-numeric:tabular-nums;margin:4px 0 8px}
+ol.ruta{list-style:none;margin:0;padding:0;max-width:680px}
+ol.ruta li{display:grid;grid-template-columns:58px 1fr;gap:14px;position:relative;padding-bottom:20px}
+ol.ruta li>time{font:700 17px/1.4 Gabarito,system-ui;font-variant-numeric:tabular-nums}
+ol.ruta li>div{border-left:3px solid var(--ambar);padding:0 0 4px 16px}
+ol.ruta button{background:none;border:0;padding:0;min-height:30px;text-align:left;font:600 18px/1.25 Gabarito,"PingFang SC","Noto Sans SC",system-ui,sans-serif;text-decoration:underline;text-decoration-color:var(--ambar);text-underline-offset:4px}
+.barcos{list-style:none;padding:0;margin:0 0 10px;max-width:680px}.barcos li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--linea)}.barcos span:last-child{text-align:right;white-space:nowrap}
+/* útil */
+details{border-bottom:1px solid var(--linea);margin:0 16px}summary{display:flex;align-items:center;gap:13px;min-height:62px;font:600 18px/1.2 Gabarito,"PingFang SC","Noto Sans SC",system-ui,sans-serif;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}summary::after{content:"";margin-left:auto;margin-right:6px;width:9px;height:9px;border:solid var(--tinta2);border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px;flex:none}details[open]>summary::after{rotate:225deg;translate:0 2px}
+details>div{padding:2px 0 22px;display:grid;gap:14px;max-width:760px}
+.frases{display:grid;gap:0}.frases button{display:flex;gap:12px;align-items:center;background:none;border:0;border-top:1px solid var(--linea);padding:11px 0;text-align:left;min-height:56px}.frases b{display:block}.frases svg{color:var(--vino)}
+.tel{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--linea);flex-wrap:wrap}.tel>span{flex:1 1 180px}
+/* hojas */
+dialog{border:0;padding:0;color:var(--tinta);background:var(--papel)}dialog::backdrop{background:rgb(30 18 48/.55)}
+#hoja{position:fixed;inset:auto 0 0;margin:0 auto;width:100%;max-width:640px;max-height:88dvh;overflow-y:auto;border-radius:22px 22px 0 0;padding:0 18px calc(22px + env(safe-area-inset-bottom))}
+#hoja .tapa{position:sticky;top:0;background:var(--papel);display:flex;gap:12px;align-items:center;padding:16px 0 12px;z-index:1}#hoja .tapa h2{flex:1}
+#hoja .tapa button.x{border:0;background:var(--suave);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+#hoja .cuerpo{display:grid;gap:15px}
+.dato{display:grid;grid-template-columns:26px 1fr;gap:10px}.dato svg{color:var(--vino);margin-top:1px}.dato b{display:block}
+.grande{min-height:74px;font:700 25px/1.1 Gabarito,"PingFang SC","Noto Sans SC",system-ui,sans-serif;width:100%}
+.dilo{background:var(--suave);padding:14px 16px;border-radius:14px;font-weight:600;font-size:18px;overflow-wrap:anywhere}
+progress{width:100%;height:12px;accent-color:var(--coral)}
+.idiomas{display:grid;gap:10px}.idiomas .b{min-height:54px;font-size:18px}
+#aviso{position:fixed;z-index:60;left:50%;translate:-50% 0;bottom:calc(var(--abajo) + 16px);background:var(--tinta);color:var(--papel);padding:12px 18px;border-radius:12px;font-weight:600;max-width:min(92vw,460px);width:max-content;text-align:center;visibility:hidden}#aviso.si{visibility:visible}
+/* mirador */
+#lookout{width:100%;height:100%;max-width:none;max-height:none;margin:0;overflow:hidden;background:#241b36;color:#fff;touch-action:none}
+#lookout video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#lookout .sombra{position:absolute;inset:0;background:linear-gradient(rgb(30 18 48/.7),transparent 24%,transparent 62%,rgb(30 18 48/.88))}
+#lookout .arriba{position:absolute;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 16px 0;display:flex;gap:12px;align-items:flex-start}.arriba>div{flex:1}
+#lookout .abajo{position:absolute;bottom:0;left:0;right:0;padding:0 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px;justify-items:center;text-align:center}
+#puntos button{position:absolute;left:0;top:0;translate:-50% 0;background:#fffbf3;color:#2e2340;border:0;border-radius:12px;padding:7px 12px;min-height:48px;width:max-content;max-width:172px;font-weight:600;font-size:14.5px;line-height:1.2;will-change:transform}
+#puntos button small{display:block;font-weight:500;color:#675977}
+#puntos button::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:var(--h,40px);background:rgb(255 251 243/.7)}
+#regla{position:relative;width:100%;height:26px;overflow:hidden;font:700 17px Gabarito,system-ui}#regla span{position:absolute;left:0;translate:-50% 0}
+@media(min-width:900px){
+ body{padding-left:104px}:root{--abajo:0px}
+ #menu{inset:0 auto 0 0;width:104px;grid-template-columns:1fr;align-content:center;gap:10px;border-top:0;border-right:1px solid var(--linea);padding:12px 8px}
+ #menu a{min-height:66px;font-size:14px}
+ #pie{left:104px}section{padding:32px 24px 0}details{margin:0 24px}.alerta,.pide{margin-inline:24px}#cielo .txt{padding:30px 28px}
+ #hoja{inset:0;margin:auto;height:fit-content;border-radius:22px}
+ #mapa{height:calc(100dvh - 62px)}.sobre{padding:14px 18px 0}#listado{padding:180px 24px 40px}.chips{flex-wrap:wrap;margin-right:0;max-width:900px}
+ .nota{padding-inline:24px}
+}
+@media(prefers-reduced-motion:no-preference){#hoja[open]{animation:sube .22s ease-out}@keyframes sube{from{translate:0 40px;opacity:.4}}}

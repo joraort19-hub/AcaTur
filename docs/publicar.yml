@@ -1,0 +1,22 @@
+name: Publicar AcaTur
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test fuente/pruebas/motores.test.mjs servidor/asistente.test.mjs
+      - run: python3 fuente/construir.py
+        env: { ACATUR_LLAVE_PRIVADA: "${{ secrets.ACATUR_LLAVE_PRIVADA }}" }
+      - name: Subir al repositorio público
+        env: { TOKEN: "${{ secrets.ACATUR_PUBLICAR }}" }
+        run: |
+          test ! -e fuente/llaves
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/joraort19-hub/AcaTur.git" ../publico
+          rsync -a --delete --exclude .git --exclude .github ./ ../publico/
+          cd ../publico && git config user.name "AcaTur" && git config user.email "acatur@users.noreply.github.com"
+          git add -A && (git diff --cached --quiet || (git commit -m "Publicación de AcaTur" && git push))

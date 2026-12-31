@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AcaTur: guía de Acapulco</title>
+<meta name="description" content="Guía turística de Acapulco que funciona sin conexión, en español, inglés, francés, italiano y chino.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self' blob: data: https://api.open-meteo.com https://marine-api.open-meteo.com https://api.frankfurter.dev https://earthquake.usgs.gov https://www.gdacs.org; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#5C4A72">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-180.png">
+<meta name="apple-mobile-web-app-title" content="AcaTur">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<header id="barra"></header>
+<main id="vista" tabindex="-1"></main>
+<nav id="menu"></nav>
+<div id="aviso" role="status" aria-live="polite"></div>
+<dialog id="hoja"></dialog>
+<dialog id="lookout"></dialog>
+<noscript>AcaTur necesita JavaScript. Emergencias en México: 911.</noscript>
+<script defer src="vendor/maplibre-gl.js"></script>
+<script defer src="vendor/pmtiles.js"></script>
+<script defer src="vendor/basemaps.js"></script>
+<script defer src="js/00_config.js"></script>
+<script defer src="js/01_util.js"></script>
+<script defer src="js/02_textos.js"></script>
+<script defer src="js/03_datos.js"></script>
+<script defer src="js/04_guia.js"></script>
+<script defer src="js/05_crucero.js"></script>
+<script defer src="js/06_vivo.js"></script>
+<script defer src="js/07_actualiza.js"></script>
+<script defer src="js/10_ui.js"></script>
+<script defer src="js/11_mapa.js"></script>
+<script defer src="js/12_vistas.js"></script>
+<script defer src="js/13_mirador.js"></script>
+<script defer src="js/20_app.js"></script>
+</body>
+</html>
