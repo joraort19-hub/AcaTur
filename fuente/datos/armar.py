@@ -58,6 +58,10 @@ for n, la, lo in ACCESIBLES:
 alta(dict(cat='ver', lat=16.85749, lon=-99.89109, n='Parque Incluyente El Golfito', osm=1, v=3, x='WD', acc=1, f=['Ayuntamiento de Acapulco', '2023-08']))
 for i, v in VERIFICADOS.items(): next(w for w in L if w['id'] == i)['ok'] = v
 for k in {l['id'] for g in (MAS['playas']['l'],) for l in [dict(id=x[0]) for x in g]} | {i for r in MAS['sabores'] for i in r['l']} | {e[3] for e in MAS['eventos']} | {a['lugar'] for a in MAS['antes']}: assert k in usados, k
+# Acapulco de pie: personas reales solo con permiso firmado (docs/RETRATOS.md). La fecha del permiso es obligatoria y no se publica.
+f = A / 'retratos.json'; RET = json.loads(f.read_text('utf8')) if f.exists() else []
+for r in RET: assert re.fullmatch(r'\d{4}-\d{2}-\d{2}', r.pop('permiso', '')), 'retrato sin permiso: ' + r['nombre']
+if RET: MAS['retratos'] = RET
 D = dict(serie=serie, fecha=fecha, lugares=L, frases=FRASES, telefonos=TELEFONOS, consulados=CONSULADOS, camaras=CAMARAS, cruceros=CRUCEROS, consejos=CONSEJOS, avisos=AVISOS, **MAS)
 t = json.dumps(D, ensure_ascii=False, separators=(',', ':')); (A / 'datos.json').write_text(t, encoding='utf8')
 C = collections.Counter; print(len(L), 'lugares', len(t.encode()) // 1024, 'KB', dict(C(x['cat'] for x in L)), 'verificación', dict(C(x.get('v', 'ficha') for x in L)))

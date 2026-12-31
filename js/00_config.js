@@ -1,7 +1,7 @@
 // Lo único que hay que tocar para configurar AcaTur.
 globalThis.AT = globalThis.AT || {};
 AT.CONFIG = {
-  version: '1.2.0',
+  version: '1.3.0',
   // Dirección del servidor (carpeta servidor/). Vacía = sin modelo, traductor de fotos, altas en línea, ubicación en vivo ni tablero.
   asistente: '',
   // Llave de Google Maps Embed API (opcional). Con ella, cada ficha muestra el mapa de Google cuando hay señal. Restríngela a tu dominio en Google Cloud.

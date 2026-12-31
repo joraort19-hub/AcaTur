@@ -5,7 +5,9 @@ Guía turística de Acapulco que funciona sin conexión, en español, inglés, f
 **Abrir:** https://joraort19-hub.github.io/AcaTur/
 
 ## Qué hace
-- **Paseos:** itinerarios de 1 a 3 días, audioguías en 5 idiomas, pasaporte con sellos, rutas de sabor, antes y ahora, agenda y crucero.
+- **Paseos:** itinerarios de 1 a 3 días, audioguías en 5 idiomas, pasaporte códice con insignias de plata, rutas de sabor, antes y ahora, cartelera y crucero.
+- **Del puerto:** postales «Saludos desde Acapulco», sonido del puerto, oficios de «Acapulco de pie» y origen del diseño.
+- **Portada viva:** la bahía cambia con la hora, el clima, el oleaje, la luna y los cruceros del día.
 - **Seguridad:** semáforo de playas, refugios, ruta a terreno alto, ficha médica en el teléfono y aviso a la familia.
 - **Rutas a pie sin internet**, con opción sin escaleras ni pendientes fuertes.
 - **Tablero de Turismo** (`tablero.html`): qué buscan, qué no encuentran, opiniones, altas de negocios y banderas. Necesita el servidor.
@@ -23,7 +25,7 @@ Guía turística de Acapulco que funciona sin conexión, en español, inglés, f
 | raíz | La app ya construida (lo que publica GitHub Pages). No se edita a mano. |
 | `fuente/` | Código, fichas, constructor y pruebas |
 | `servidor/` | Asistente con modelo de lenguaje (opcional) |
-| `docs/` | Diseño, plan y guía de operación |
+| `docs/` | Diseño, identidad gráfica, permisos de retratos y guía de operación |
 
 ## Construir y probar
 ```
@@ -47,4 +49,4 @@ Créditos: INEGI, Directorio Estadístico Nacional de Unidades Económicas (novi
 Cómo actualizar datos, usar un repositorio privado y encender el modelo de lenguaje: [`docs/OPERACION.md`](docs/OPERACION.md).
 
 ## Créditos
-Mapa y servicios: © colaboradores de OpenStreetMap (ODbL), recorte de Protomaps del 30 de diciembre de 2026. Bibliotecas: MapLibre GL, PMTiles, Protomaps Basemaps (BSD-3). Letras: Gabarito, Instrument Sans y Noto Sans (OFL). Clima y mar: Open-Meteo. Sismos: USGS. Ciclones: GDACS. Tipo de cambio: Frankfurter.
+Mapa y servicios: © colaboradores de OpenStreetMap (ODbL), recorte de Protomaps del 30 de diciembre de 2026. Bibliotecas: MapLibre GL, PMTiles, Protomaps Basemaps (BSD-3). Letras: Ranchers, Gabarito, Instrument Sans y Noto Sans (OFL) y Yellowtail (Apache 2.0). Relieve de la portada: SRTM (NASA). Dibujos, música y texturas: originales de AcaTur (ver [`docs/IDENTIDAD.md`](docs/IDENTIDAD.md)). Clima y mar: Open-Meteo. Sismos: USGS. Ciclones: GDACS. Tipo de cambio: Frankfurter.

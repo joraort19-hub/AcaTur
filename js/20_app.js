@@ -5,7 +5,7 @@
   app.cerca = () => U.enAcapulco(app.pos) && app.pos !== 'no'; app.origen = () => app.cerca() ? app.pos : U.ZOCALO; app.lugar = id => app.datos.lugares.find(l => l.id === id);
   app.instalada = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const VISTAS = ['ahora', 'mapa', 'guia', 'crucero', 'util', 'paseos'], MENU = ['ahora', 'mapa', 'guia', 'paseos', 'util'], Mas = AT.Mas;
-  const barra = () => { const r = navigator.onLine; $('#barra').innerHTML = `<a class="marca" href="#ahora">AcaTur<small class="${r ? '' : 'no'}">${t(r ? 'con_senal' : 'sin_senal')}</small></a><button class="b" data-a="idiomas" aria-label="${t('idioma')}">${i('idioma')}${AT.idioma.toUpperCase()}</button><button class="b sos" data-a="sos">${i('tel')}${t('ayuda')}</button>`; $('#menu').innerHTML = MENU.map(v => `<a href="#${v}" ${v === (app.vista === 'crucero' ? 'paseos' : app.vista) ? 'aria-current="page"' : ''}>${i(v)}<span>${t(v)}</span></a>`).join(''); $('#menu').setAttribute('aria-label', 'AcaTur'); };
+  const barra = () => { const r = navigator.onLine; $('#barra').innerHTML = `<a class="marca" href="#ahora" aria-label="AcaTur"><span class="nombre">${AT.Arte.marca()}caTur</span><small class="${r ? '' : 'no'}">${t(r ? 'con_senal' : 'sin_senal')}</small></a><button class="b" data-a="idiomas" aria-label="${t('idioma')}">${i('idioma')}${AT.idioma.toUpperCase()}</button><button class="b sos" data-a="sos">${i('tel')}${t('ayuda')}</button>`; $('#menu').innerHTML = MENU.map(v => `<a href="#${v}" ${v === (app.vista === 'crucero' ? 'paseos' : app.vista) ? 'aria-current="page"' : ''}>${i(v)}<span>${t(v)}</span></a>`).join(''); $('#menu').setAttribute('aria-label', 'AcaTur'); };
   const pintar = (foco) => {
     if (app.vista !== 'mapa' || !$('#mapa')) Mapa.cerrar(); const v = $('#vista'); v.innerHTML = V[app.vista](); barra();
     if (app.vista === 'mapa') { Mapa.abrir($('#lienzo'), foco); app.modoLista(false); Mas.panel(); } if (app.vista === 'guia') scrollTo(0, 1e6); if (app.vista === 'util') convierte();
@@ -28,7 +28,7 @@
   // Ubicación
   let vigila; app.ubicar = (callado) => new Promise(ok => {
     if (!navigator.geolocation) { app.pos = 'no'; if (!callado) E.aviso(AT.t('ubi_no')); return ok(); } let uno;
-    const pon = p => { app.pos = { lat: p.coords.latitude, lon: p.coords.longitude, pre: p.coords.accuracy }; Mas.au.cerca(); Mapa.ubicar(!uno && !callado); if (!uno) { uno = 1; Datos.guardar('ubica', true); if (!callado && !app.cerca()) E.aviso(AT.t('ubi_lejos')); ok(); } };
+    const pon = p => { app.pos = { lat: p.coords.latitude, lon: p.coords.longitude, pre: p.coords.accuracy }; Mas.au.cerca(); Mas.llega(); Mapa.ubicar(!uno && !callado); if (!uno) { uno = 1; Datos.guardar('ubica', true); if (!callado && !app.cerca()) E.aviso(AT.t('ubi_lejos')); ok(); } };
     if (vigila != null) navigator.geolocation.clearWatch(vigila); vigila = navigator.geolocation.watchPosition(pon, () => { if (!uno) { uno = 1; if (!app.cerca()) app.pos = 'no'; if (!callado) E.aviso(AT.t('ubi_no')); ok(); } }, { enableHighAccuracy: true, maximumAge: 15000, timeout: 15000 });
   });
   // Guía
@@ -54,10 +54,10 @@
     } catch (e) { E.cerrar(); pintar(); E.aviso(AT.t(['huella', 'contenido', 'firma', 'integridad'].includes(e.message) ? 'act_mal' : 'act_sinred')); }
   };
   let instala; addEventListener('beforeinstallprompt', e => { e.preventDefault(); instala = e; });
-  const idiomas = () => { const h = E.hoja(AT.t('elige'), `<div class="idiomas">${Object.entries(AT.IDIOMAS).map(([k, n]) => `<button class="b" lang="${k}" data-a="pon-idioma" data-v="${k}" aria-pressed="${k === AT.idioma}">${n}</button>`).join('')}</div>`); return h; };
+  const idiomas = () => { const h = E.hoja(AT.t('elige'), `<div class="idiomas-t flores"><span class="nombre">${AT.Arte.marca()}caTur</span><p class="lema">${t('lema')}</p></div><div class="idiomas">${Object.entries(AT.IDIOMAS).map(([k, n]) => `<button class="b" lang="${k}" data-a="pon-idioma" data-v="${k}" aria-pressed="${k === AT.idioma}">${n}</button>`).join('')}</div>`); return h; };
   const ponIdioma = async v => { AT.idioma = v; html.lang = v === 'zh' ? 'zh-Hans' : v; await Datos.guardar('idioma', v); if (app.charla.length <= 1) saluda(); marca(); };
   const saluda = () => { app.charla = [{ de: 'guia', inicio: 1, idioma: AT.idioma, texto: AT.t('saludo'), acciones: ['ej1', 'ej2', 'ej3', 'ej4', 'ej5'].map(k => ({ pregunta: AT.t(k) })) }]; };
-  const ponTema = v => { app.tema = v; const o = v === 'oscuro' || (v === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches); html.dataset.tema = o ? 'oscuro' : 'claro'; $('meta[name=theme-color]').content = o ? '#1d1629' : '#5C4A72'; };
+  const ponTema = v => { app.tema = v; const o = v === 'oscuro' || (v === 'auto' && matchMedia('(prefers-color-scheme:dark)').matches); html.dataset.tema = o ? 'oscuro' : 'claro'; $('meta[name=theme-color]').content = o ? '#0e1c2e' : '#0b5e73'; };
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { if (app.tema === 'auto') { ponTema('auto'); if (app.vista === 'mapa') pintar(); } });
   const marca = () => navigator.serviceWorker?.ready.then(r => r.active?.postMessage({ q: 'marca', serie: app.datos.serie, titulo: 'AcaTur', cuerpo: AT.t('act_hay') })).catch(() => { });
   const guardaPlan = p => { app.plan = p; Datos.guardar('plan', p); };
@@ -103,7 +103,7 @@
     const guardado = await Datos.leer('idioma'), nav = (navigator.languages || []).map(l => l.slice(0, 2)).find(l => AT.IDIOMAS[l]); AT.idioma = guardado || nav || 'es'; html.lang = AT.idioma === 'zh' ? 'zh-Hans' : AT.idioma; app.tema = await Datos.leer('tema') || 'auto'; ponTema(app.tema);
     try { app.datos = await Datos.cargar(); } catch (e) { console.error(e); $('#vista').innerHTML = `<section><h1>AcaTur</h1><p>${t('error')}</p><p style="margin-top:14px"><a class="b sos" href="tel:911">911</a></p></section>`; return; }
     app.guardados = new Set(await Datos.leer('guardados') || []); app.ia = await Datos.leer('ia') !== false; app.plan = await Datos.leer('plan') || null; if (app.plan && U.instante(app.plan.fecha, app.plan.limite) < Date.now() - 432e5) app.plan = null;
-    for (const [k, v] of [['sellos', {}], ['verif', []], ['viaje', null], ['medica', null], ['famCada', 0], ['facil', false], ['autoAudio', false], ['stats', false]]) app[k] = await Datos.leer(k) || v;
+    for (const [k, v] of [['sellos', {}], ['verif', []], ['viaje', null], ['medica', null], ['famCada', 0], ['facil', false], ['autoAudio', false], ['stats', false], ['insignias', {}], ['probados', {}], ['escuchadas', {}]]) app[k] = await Datos.leer(k) || v;
     await Vivo.iniciar(); saluda(); ruta(); if (!guardado) { const h = idiomas(); h.addEventListener('close', () => Datos.guardar('idioma', AT.idioma), { once: true }); }
     if (await Datos.leer('recien')) { Datos.guardar('recien', 0); E.aviso(AT.t('act_lista')); }
     if (await Datos.leer('ubica')) app.ubicar(true).then(() => { if (app.vista === 'ahora' && !$('#hoja').open) refresca(); });
